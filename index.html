@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>یلدای علوی | میلاد امیرالمؤمنین علی علیه‌السلام و شب یلدا مبارک</title>
 
-  <!-- Google Fonts: Vazirmatn (Persian UI) & Amiri (Arabic Calligraphy & Poetry) -->
+  <!-- Google Fonts: Vazirmatn & Amiri with display=swap for fast rendering -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,17 +17,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Vazirmatn', 'sans-serif'],
-            arabic: ['Amiri', 'serif'],
-          },
-          colors: {
-            midnight: '#060918',
-            crimsonDeep: '#1c0814',
-            pomegranate: '#9f1239',
-            ruby: '#e11d48',
-            champagne: '#fde68a',
-            gold: '#fbbf24',
-            emeraldDeep: '#064e3b',
+            sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
+            arabic: ['Amiri', 'Vazirmatn', 'serif'],
           },
         },
       },
@@ -39,29 +30,37 @@
       color-scheme: dark;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      min-height: 100%;
+    }
+
+    /* Static multi-layered radial-gradient nocturnal Yalda aurora (ZERO animated blur) */
     body {
-      font-family: 'Vazirmatn', sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(190, 18, 60, 0.34) 0%, transparent 42%),
-        radial-gradient(circle at 88% 14%, rgba(6, 95, 70, 0.30) 0%, transparent 44%),
-        radial-gradient(circle at 50% 52%, rgba(88, 28, 135, 0.22) 0%, transparent 56%),
-        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.16) 0%, transparent 50%),
-        linear-gradient(160deg, #040614 0%, #0e0722 46%, #1a0614 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
       color: #f8fafc;
+      background-color: #050814;
+      background-image:
+        radial-gradient(ellipse 55% 42% at 15% 12%, rgba(190, 18, 60, 0.30) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 44% at 86% 16%, rgba(6, 95, 70, 0.28) 0%, transparent 72%),
+        radial-gradient(ellipse 60% 48% at 50% 52%, rgba(88, 28, 135, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 40% at 50% 92%, rgba(217, 119, 6, 0.18) 0%, transparent 72%),
+        linear-gradient(165deg, #040612 0%, #0d0820 48%, #190714 100%);
+      background-attachment: scroll;
     }
 
     .font-arabic {
-      font-family: 'Amiri', serif;
+      font-family: 'Amiri', 'Vazirmatn', serif;
     }
 
-    /* Fullscreen True-3D Depth Canvas */
+    /* Lightweight 60fps Background Canvas */
     #bg-canvas {
       position: fixed;
       inset: 0;
@@ -71,494 +70,299 @@
       z-index: 0;
     }
 
-    /* Ambient 3D Volumetric Aurora Orbs */
-    .aurora-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .aurora-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.42;
-      will-change: transform;
-    }
-    .aurora-1 {
-      width: 46vw;
-      height: 46vw;
-      max-width: 560px;
-      max-height: 560px;
-      top: -12%;
-      right: -10%;
-      background: radial-gradient(circle, rgba(225, 29, 72, 0.72), transparent 70%);
-      animation: orbDrift 16s ease-in-out infinite alternate;
-    }
-    .aurora-2 {
-      width: 44vw;
-      height: 44vw;
-      max-width: 540px;
-      max-height: 540px;
-      top: 26%;
-      left: -14%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.52), transparent 70%);
-      animation: orbDrift 20s ease-in-out infinite alternate-reverse;
-    }
-    .aurora-3 {
-      width: 48vw;
-      height: 48vw;
-      max-width: 580px;
-      max-height: 580px;
-      bottom: -16%;
-      right: 18%;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.48), transparent 70%);
-      animation: orbDrift 18s ease-in-out infinite alternate;
-    }
-    @keyframes orbDrift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(38px, -28px, 0) scale(1.14); }
+    /* Metallic Gold Title */
+    .gold-title {
+      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 35%, #f59e0b 70%, #fef3c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    /* Subtle 3D Perspective Horizon Grid */
-    .horizon-grid-3d {
-      position: fixed;
-      left: -25%;
-      right: -25%;
-      bottom: -18vh;
-      height: 58vh;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(251, 191, 36, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(251, 191, 36, 0.08) 1px, transparent 1px);
-      background-size: 56px 56px;
-      transform: perspective(650px) rotateX(72deg);
-      mask-image: radial-gradient(ellipse 68% 65% at 50% 35%, rgba(0, 0, 0, 0.75), transparent 82%);
-      -webkit-mask-image: radial-gradient(ellipse 68% 65% at 50% 35%, rgba(0, 0, 0, 0.75), transparent 82%);
-    }
-
-    /* 3D Rotating Golden Orbital Halo Behind Hero */
-    .hero-orbit-stage {
+    /* 3D Luxurious Obsidian-Emerald-Ruby-Gold Card (ZERO backdrop-filter, ZERO preserve-3d+overflow-hidden) */
+    .card-3d-shell {
       position: relative;
-      perspective: 1100px;
-    }
-    .hero-orbit-ring {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 340px;
-      height: 340px;
-      margin-left: -170px;
-      margin-top: -170px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(251, 191, 36, 0.24);
-      box-shadow:
-        0 0 40px rgba(251, 191, 36, 0.12),
-        inset 0 0 36px rgba(225, 29, 72, 0.12);
-      pointer-events: none;
-      transform: rotateX(70deg) rotateZ(0deg);
-      animation: orbitSpin 22s linear infinite;
-    }
-    .hero-orbit-ring-2 {
-      width: 440px;
-      height: 440px;
-      margin-left: -220px;
-      margin-top: -220px;
-      border-style: dashed;
-      border-color: rgba(253, 230, 138, 0.16);
-      animation: orbitSpinReverse 34s linear infinite;
-    }
-    @keyframes orbitSpin {
-      0% { transform: rotateX(70deg) rotateY(-8deg) rotateZ(0deg); }
-      100% { transform: rotateX(70deg) rotateY(-8deg) rotateZ(360deg); }
-    }
-    @keyframes orbitSpinReverse {
-      0% { transform: rotateX(72deg) rotateY(10deg) rotateZ(360deg); }
-      100% { transform: rotateX(72deg) rotateY(10deg) rotateZ(0deg); }
-    }
-
-    /* 3D Perspective Stage */
-    .stage-3d {
-      perspective: 1400px;
-    }
-
-    /* Animated Metallic Prism Glow Border Wrapper */
-    .prism-frame-3d {
-      position: relative;
-      border-radius: 2rem;
-      padding: 1.5px;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      background: linear-gradient(
-        135deg,
-        rgba(254, 243, 199, 0.65) 0%,
-        rgba(251, 191, 36, 0.35) 28%,
-        rgba(225, 29, 72, 0.55) 56%,
-        rgba(16, 185, 129, 0.35) 80%,
-        rgba(253, 230, 138, 0.72) 100%
-      );
-      box-shadow:
-        0 18px 0 -8px rgba(10, 6, 22, 0.92),
-        0 38px 90px -18px rgba(0, 0, 0, 0.88),
-        0 0 60px -12px rgba(225, 29, 72, 0.32),
-        0 0 42px -14px rgba(251, 191, 36, 0.25);
-    }
-
-    /* Deep Floating Ground Shadow Plane in 3D Space */
-    .prism-frame-3d::after {
-      content: '';
-      position: absolute;
-      inset: 14px 18px -22px 18px;
-      border-radius: inherit;
-      background: radial-gradient(ellipse at center, rgba(225, 29, 72, 0.28), rgba(0, 0, 0, 0.75) 65%, transparent 100%);
-      filter: blur(22px);
-      transform: translateZ(-38px);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    /* Interactive 3D Sculpted Glassmorphism Card */
-    .tilt-card-3d {
-      position: relative;
-      border-radius: calc(2rem - 1.5px);
-      transform-style: preserve-3d;
+      border-radius: 1.75rem;
       background:
-        radial-gradient(circle at 18% 0%, rgba(251, 191, 36, 0.11), transparent 48%),
-        radial-gradient(circle at 86% 100%, rgba(225, 29, 72, 0.14), transparent 52%),
-        linear-gradient(
-          148deg,
-          rgba(24, 15, 44, 0.86) 0%,
-          rgba(9, 13, 30, 0.92) 52%,
-          rgba(32, 9, 24, 0.86) 100%
-        );
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
+        radial-gradient(circle at 18% 0%, rgba(251, 191, 36, 0.13) 0%, transparent 48%),
+        radial-gradient(circle at 85% 100%, rgba(225, 29, 72, 0.16) 0%, transparent 52%),
+        linear-gradient(150deg, rgba(22, 16, 44, 0.96) 0%, rgba(9, 13, 29, 0.98) 52%, rgba(29, 10, 24, 0.96) 100%);
+      border: 1px solid rgba(253, 230, 138, 0.34);
       box-shadow:
-        inset 0 1.5px 1px rgba(254, 243, 199, 0.42),
-        inset 0 -2px 6px rgba(0, 0, 0, 0.55),
-        inset 0 0 40px rgba(251, 191, 36, 0.05);
+        inset 0 1px 0 rgba(255, 224, 150, 0.32),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+        0 8px 0 #070512,
+        0 9px 0 rgba(251, 191, 36, 0.18),
+        0 24px 48px -14px rgba(0, 0, 0, 0.85),
+        0 0 36px -14px rgba(225, 29, 72, 0.25);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    /* Fine Inner Golden Bevel Frame */
-    .tilt-card-3d::before {
+    /* Inner Fine Golden Frame */
+    .card-3d-shell::before {
       content: '';
       position: absolute;
-      inset: 9px;
-      border-radius: calc(2rem - 9px);
-      border: 1px solid rgba(253, 230, 138, 0.18);
+      inset: 8px;
+      border-radius: calc(1.75rem - 8px);
+      border: 1px solid rgba(253, 230, 138, 0.14);
       pointer-events: none;
-      z-index: 1;
     }
 
-    /* Dynamic Specular Glare / Sheen Layer */
-    .card-glare {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      background: radial-gradient(
-        circle 380px at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(255, 250, 230, 0.24),
-        rgba(251, 191, 36, 0.08) 42%,
-        transparent 72%
-      );
-      z-index: 2;
-    }
-    .prism-frame-3d.is-tilting .card-glare,
-    .prism-frame-3d:hover .card-glare {
-      opacity: 1;
-    }
-
-    /* True Elevated 3D Depth Layers */
-    .z-layer-1 { transform: translateZ(20px); }
-    .z-layer-2 { transform: translateZ(38px); }
-    .z-layer-3 { transform: translateZ(54px); }
-
-    /* Dedicated Mahdavi Poem 3D Luminous Prism Card */
-    .mahdavi-prism {
-      background: linear-gradient(
-        135deg,
-        rgba(167, 243, 208, 0.65) 0%,
-        rgba(253, 230, 138, 0.72) 45%,
-        rgba(16, 185, 129, 0.5) 75%,
-        rgba(251, 191, 36, 0.68) 100%
-      );
-      box-shadow:
-        0 16px 0 -8px rgba(5, 28, 24, 0.92),
-        0 34px 80px -16px rgba(0, 0, 0, 0.85),
-        0 0 56px -12px rgba(251, 191, 36, 0.26),
-        0 0 46px -14px rgba(16, 185, 129, 0.26);
-    }
+    /* Dedicated 3D Mahdavi Poem Card */
     .mahdavi-card-3d {
+      position: relative;
+      border-radius: 1.75rem;
       background:
-        radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.14), transparent 54%),
-        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.18), transparent 58%),
-        linear-gradient(
-          140deg,
-          rgba(6, 62, 50, 0.54) 0%,
-          rgba(11, 14, 34, 0.90) 52%,
-          rgba(88, 40, 12, 0.42) 100%
-        );
-    }
-
-    /* 3D Hadith Flip Transition */
-    .hadith-3d-wrap {
-      perspective: 1100px;
-    }
-    .hadith-body {
-      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-    .hadith-flip-out {
-      opacity: 0;
-      transform: rotateX(-26deg) translateY(18px) translateZ(-48px) scale(0.93);
-    }
-
-    /* 3D Sculpted Primary Button (Ruby-Gold) */
-    .btn-3d-primary {
-      background: linear-gradient(135deg, #be123c 0%, #e11d48 45%, #f59e0b 100%);
+        radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.20) 0%, transparent 60%),
+        linear-gradient(145deg, rgba(6, 52, 43, 0.92) 0%, rgba(10, 14, 32, 0.97) 52%, rgba(56, 26, 12, 0.90) 100%);
+      border: 1px solid rgba(253, 230, 138, 0.42);
       box-shadow:
-        0 14px 32px -6px rgba(225, 29, 72, 0.72),
-        0 6px 0 #7f1d1d,
-        0 7px 14px rgba(0, 0, 0, 0.55),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.2s ease;
+        inset 0 1px 0 rgba(255, 232, 165, 0.35),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+        0 8px 0 #041b17,
+        0 9px 0 rgba(110, 231, 183, 0.22),
+        0 24px 48px -14px rgba(0, 0, 0, 0.85),
+        0 0 36px -14px rgba(16, 185, 129, 0.25);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .mahdavi-card-3d::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: calc(1.75rem - 8px);
+      border: 1px solid rgba(167, 243, 208, 0.18);
+      pointer-events: none;
+    }
+
+    /* Smooth Hadith Transition (GPU transform + opacity only) */
+    .hadith-stage {
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hadith-out {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.98);
+    }
+
+    /* 3D Primary Button (Gold-Ruby with tactile press depth) */
+    .btn-3d-primary {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 48%, #f59e0b 100%);
+      border: 1px solid rgba(254, 243, 199, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 5px 0 #7f1d1d,
+        0 12px 24px -6px rgba(225, 29, 72, 0.55);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .btn-3d-primary:hover {
-      filter: brightness(1.09);
-      transform: translateY(-3px);
+      transform: translate3d(0, -2px, 0);
       box-shadow:
-        0 18px 38px -6px rgba(245, 158, 11, 0.58),
-        0 8px 0 #7f1d1d,
-        0 12px 22px rgba(0, 0, 0, 0.6),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 7px 0 #7f1d1d,
+        0 16px 28px -6px rgba(245, 158, 11, 0.45);
     }
     .btn-3d-primary:active {
-      transform: translateY(4px);
+      transform: translate3d(0, 3px, 0);
       box-shadow:
-        0 5px 14px -4px rgba(225, 29, 72, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
         0 2px 0 #7f1d1d,
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        0 5px 12px -4px rgba(225, 29, 72, 0.45);
     }
 
-    /* 3D Sculpted Glass Secondary Button */
-    .btn-3d-glass {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+    /* 3D Secondary Obsidian-Gold Button */
+    .btn-3d-secondary {
+      background: linear-gradient(180deg, rgba(35, 28, 60, 0.95) 0%, rgba(18, 15, 36, 0.98) 100%);
       border: 1px solid rgba(251, 191, 36, 0.34);
       box-shadow:
-        0 10px 22px -6px rgba(0, 0, 0, 0.65),
-        0 4px 0 rgba(7, 10, 24, 0.96),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+        inset 0 1px 0 rgba(255, 224, 150, 0.22),
+        0 4px 0 #070614,
+        0 10px 18px -6px rgba(0, 0, 0, 0.65);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s ease;
     }
-    .btn-3d-glass:hover {
-      transform: translateY(-2.5px);
-      border-color: rgba(253, 230, 138, 0.68);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.07) 100%);
+    .btn-3d-secondary:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: rgba(253, 230, 138, 0.65);
       box-shadow:
-        0 14px 26px -6px rgba(0, 0, 0, 0.72),
-        0 6px 0 rgba(7, 10, 24, 0.98),
-        0 0 20px rgba(251, 191, 36, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        inset 0 1px 0 rgba(255, 224, 150, 0.32),
+        0 6px 0 #070614,
+        0 12px 22px -6px rgba(0, 0, 0, 0.72);
     }
-    .btn-3d-glass:active {
-      transform: translateY(3px);
+    .btn-3d-secondary:active {
+      transform: translate3d(0, 2px, 0);
       box-shadow:
-        0 4px 10px -4px rgba(0, 0, 0, 0.55),
-        0 1px 0 rgba(7, 10, 24, 0.9);
+        inset 0 1px 0 rgba(255, 224, 150, 0.18),
+        0 1px 0 #070614;
     }
 
-    /* 3D Category Pills */
+    /* Category Filter Pills */
     .cat-pill {
-      transition: all 0.22s ease;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(251, 191, 36, 0.22);
-      box-shadow: 0 3px 0 rgba(6, 9, 22, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: 0 2px 0 rgba(5, 8, 20, 0.9);
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
     .cat-pill:hover {
       background: rgba(251, 191, 36, 0.14);
-      border-color: rgba(251, 191, 36, 0.52);
-      transform: translateY(-1.5px);
+      border-color: rgba(251, 191, 36, 0.48);
     }
     .cat-pill.active {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.92), rgba(245, 158, 11, 0.92));
-      border-color: rgba(254, 243, 199, 0.78);
-      color: #fff;
+      background: linear-gradient(135deg, #be123c 0%, #d97706 100%);
+      border-color: rgba(254, 243, 199, 0.72);
+      color: #ffffff;
       box-shadow:
-        0 8px 20px -4px rgba(225, 29, 72, 0.62),
-        0 3px 0 rgba(127, 29, 29, 0.9),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 3px 0 #7f1d1d,
+        0 6px 14px -4px rgba(225, 29, 72, 0.5);
     }
 
-    /* Scattered Floating 3D Ornaments (No Text Labels, Pure 3D Art) */
-    .scattered-ornament {
+    /* Scattered 3D SVG Ornaments (GPU translate3d only, ZERO animated filter/drop-shadow) */
+    .ornament-btn {
       position: absolute;
-      z-index: 25;
-      background: transparent;
+      z-index: 20;
+      padding: 4px;
       border: none;
-      padding: 6px;
+      background: transparent;
       cursor: pointer;
       user-select: none;
-      will-change: transform;
-      transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
-      transition: filter 0.3s ease;
-      filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.68));
+      touch-action: manipulation;
     }
-    .scattered-ornament:hover {
-      z-index: 35;
-      filter: drop-shadow(0 24px 30px rgba(251, 191, 36, 0.42));
-    }
-    .scattered-ornament .ornament-inner {
+
+    .ornament-float {
       display: block;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .scattered-ornament:hover .ornament-inner {
-      transform: scale(1.18) rotate(-5deg) translateY(-6px);
-    }
-    .scattered-ornament:active .ornament-inner {
-      transform: scale(0.88);
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes float3D-A {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
-      50% { transform: translateY(-13px) rotate(4deg); }
+    @keyframes floatSoftA {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+      50% { transform: translate3d(0, -10px, 0) rotate(3deg); }
     }
-    @keyframes float3D-B {
-      0%, 100% { transform: translateY(0px) rotate(4deg); }
-      50% { transform: translateY(-15px) rotate(-4deg); }
+    @keyframes floatSoftB {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+      50% { transform: translate3d(0, -12px, 0) rotate(-3deg); }
     }
-    @keyframes float3D-C {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-11px) rotate(2deg); }
-    }
-    .float-a { animation: float3D-A 5.4s ease-in-out infinite; }
-    .float-b { animation: float3D-B 6.2s ease-in-out infinite 0.8s; }
-    .float-c { animation: float3D-C 4.9s ease-in-out infinite 1.4s; }
-    .float-d { animation: float3D-A 6.6s ease-in-out infinite 0.5s; }
+    .float-a { animation: floatSoftA 5.2s ease-in-out infinite; }
+    .float-b { animation: floatSoftB 6.0s ease-in-out infinite 0.7s; }
+    .float-c { animation: floatSoftA 4.8s ease-in-out infinite 1.2s; }
 
-    /* Candle Flame Flicker & Flare */
-    @keyframes flicker {
-      0%, 100% { transform: scale(1) rotate(-1.5deg); opacity: 0.96; }
-      25% { transform: scale(1.08, 0.94) rotate(2.5deg); opacity: 1; }
-      50% { transform: scale(0.95, 1.09) rotate(-2deg); opacity: 0.9; }
-      75% { transform: scale(1.05, 0.97) rotate(1.5deg); opacity: 1; }
+    /* Crisp Bounce on Click */
+    @keyframes ornamentBounce {
+      0% { transform: scale3d(1, 1, 1); }
+      30% { transform: scale3d(1.26, 0.86, 1); }
+      60% { transform: scale3d(0.92, 1.14, 1); }
+      100% { transform: scale3d(1, 1, 1); }
     }
-    .flame-animate {
+    .is-bouncing {
+      animation: ornamentBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Gentle Candle Flame Flicker (GPU transform & opacity only) */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale3d(1, 1, 1) rotate(-1.5deg); opacity: 0.96; }
+      50% { transform: scale3d(0.94, 1.09, 1) rotate(2deg); opacity: 1; }
+    }
+    .flame-svg {
       transform-origin: 50% 85%;
-      animation: flicker 1.9s infinite ease-in-out;
-    }
-    @keyframes candleFlareAnim {
-      0% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.75)); }
-      35% { transform: scale(1.48, 1.62); filter: drop-shadow(0 0 28px rgba(251, 191, 36, 1)); }
-      100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.75)); }
-    }
-    .candle-flare {
-      transform-origin: 50% 85%;
-      animation: candleFlareAnim 0.75s ease-out;
+      animation: flameFlicker 1.8s ease-in-out infinite;
     }
 
-    /* Custom Toggle Switch */
-    .switch-track {
-      transition: background 0.25s ease;
+    /* Lightweight CSS Sparkle Burst Particles (10 per click) */
+    .sparkle-dot {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 60;
+      will-change: transform, opacity;
+      animation: sparkleFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .switch-thumb {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Metallic 3D Gold Shimmer Title */
-    .gold-gradient-text {
-      background: linear-gradient(120deg, #fffbeb 0%, #fde68a 26%, #fbbf24 52%, #fef3c7 76%, #f59e0b 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(251, 191, 36, 0.34));
-      animation: shimmerGold 6s linear infinite;
-    }
-    @keyframes shimmerGold {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
+    @keyframes sparkleFly {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--tx), var(--ty), 0) scale(0.15);
+      }
     }
 
     /* Toast Notification */
     #toast {
-      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 </head>
 <body class="relative antialiased selection:bg-amber-400/30 selection:text-amber-100">
 
-  <!-- Shared 3D SVG Gradients & Volumetric Filters -->
+  <!-- Shared High-Detail 3D SVG Gradients -->
   <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
     <defs>
-      <!-- 3D Pomegranate Gradients -->
-      <radialGradient id="pomGrad3d" cx="32%" cy="28%" r="68%">
+      <!-- 3D Pomegranate -->
+      <radialGradient id="pomBody" cx="32%" cy="28%" r="68%">
         <stop offset="0%" stop-color="#fda4af"/>
-        <stop offset="28%" stop-color="#f43f5e"/>
-        <stop offset="68%" stop-color="#9f1239"/>
+        <stop offset="30%" stop-color="#f43f5e"/>
+        <stop offset="70%" stop-color="#9f1239"/>
         <stop offset="100%" stop-color="#4c0519"/>
       </radialGradient>
-      <linearGradient id="pomCrown3d" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="pomCrown" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#fecdd3"/>
         <stop offset="55%" stop-color="#be123c"/>
         <stop offset="100%" stop-color="#4c0519"/>
       </linearGradient>
 
-      <!-- 3D Watermelon Gradients -->
-      <linearGradient id="wmRind3d" x1="0" y1="0" x2="1" y2="1">
+      <!-- 3D Watermelon -->
+      <linearGradient id="wmRind" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#34d399"/>
-        <stop offset="50%" stop-color="#059669"/>
+        <stop offset="55%" stop-color="#059669"/>
         <stop offset="100%" stop-color="#022c22"/>
       </linearGradient>
-      <radialGradient id="wmFlesh3d" cx="42%" cy="30%" r="72%">
+      <radialGradient id="wmFlesh" cx="42%" cy="30%" r="72%">
         <stop offset="0%" stop-color="#fda4af"/>
         <stop offset="35%" stop-color="#f43f5e"/>
         <stop offset="78%" stop-color="#be123c"/>
         <stop offset="100%" stop-color="#881337"/>
       </radialGradient>
 
-      <!-- 3D Candle Gradients -->
-      <radialGradient id="candleHalo3d" cx="50%" cy="28%" r="48%">
-        <stop offset="0%" stop-color="rgba(253,224,71,0.72)"/>
-        <stop offset="55%" stop-color="rgba(249,115,22,0.22)"/>
+      <!-- 3D Lit Candle -->
+      <radialGradient id="candleGlow" cx="50%" cy="28%" r="48%">
+        <stop offset="0%" stop-color="rgba(253,224,71,0.58)"/>
+        <stop offset="55%" stop-color="rgba(249,115,22,0.18)"/>
         <stop offset="100%" stop-color="rgba(251,191,36,0)"/>
       </radialGradient>
-      <linearGradient id="waxBody3d" x1="0" y1="0" x2="1" y2="0">
+      <linearGradient id="waxBody" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="#fffbeb"/>
-        <stop offset="32%" stop-color="#fde68a"/>
-        <stop offset="74%" stop-color="#f59e0b"/>
+        <stop offset="35%" stop-color="#fde68a"/>
+        <stop offset="75%" stop-color="#f59e0b"/>
         <stop offset="100%" stop-color="#92400e"/>
       </linearGradient>
-      <radialGradient id="flameGrad3d" cx="50%" cy="68%" r="55%">
+      <radialGradient id="flameGrad" cx="50%" cy="68%" r="55%">
         <stop offset="0%" stop-color="#ffffff"/>
         <stop offset="40%" stop-color="#fef08a"/>
         <stop offset="78%" stop-color="#f97316"/>
         <stop offset="100%" stop-color="#dc2626"/>
       </radialGradient>
 
-      <!-- 3D Narcissus Gradients -->
-      <radialGradient id="narcGlow3d" cx="50%" cy="44%" r="50%">
-        <stop offset="0%" stop-color="rgba(254,243,199,0.55)"/>
-        <stop offset="60%" stop-color="rgba(251,191,36,0.14)"/>
+      <!-- 3D Narcissus Flower -->
+      <radialGradient id="narcGlow" cx="50%" cy="44%" r="50%">
+        <stop offset="0%" stop-color="rgba(254,243,199,0.45)"/>
+        <stop offset="65%" stop-color="rgba(251,191,36,0.10)"/>
         <stop offset="100%" stop-color="rgba(254,243,199,0)"/>
       </radialGradient>
-      <radialGradient id="petal3d" cx="30%" cy="24%" r="76%">
+      <radialGradient id="petalGrad" cx="30%" cy="24%" r="76%">
         <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="60%" stop-color="#f1f5f9"/>
+        <stop offset="62%" stop-color="#f1f5f9"/>
         <stop offset="100%" stop-color="#94a3b8"/>
       </radialGradient>
-      <radialGradient id="coronaCup3d" cx="38%" cy="32%" r="68%">
+      <radialGradient id="coronaGrad" cx="38%" cy="32%" r="68%">
         <stop offset="0%" stop-color="#fef9c3"/>
-        <stop offset="45%" stop-color="#fbbf24"/>
-        <stop offset="82%" stop-color="#ea580c"/>
+        <stop offset="48%" stop-color="#fbbf24"/>
+        <stop offset="85%" stop-color="#ea580c"/>
         <stop offset="100%" stop-color="#9a3412"/>
       </radialGradient>
-      <linearGradient id="stemGrad3d" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#6ee7b7"/>
         <stop offset="55%" stop-color="#10b981"/>
         <stop offset="100%" stop-color="#064e3b"/>
@@ -566,498 +370,457 @@
     </defs>
   </svg>
 
-  <!-- Volumetric 3D Background Layers -->
-  <div class="aurora-layer" aria-hidden="true">
-    <div class="aurora-orb aurora-1"></div>
-    <div class="aurora-orb aurora-2"></div>
-    <div class="aurora-orb aurora-3"></div>
-  </div>
-  <div class="horizon-grid-3d" aria-hidden="true"></div>
-
-  <!-- Full-Screen True-3D Perspective Stardust, Snowfall & Particle Burst Canvas -->
+  <!-- Lightweight 60fps Snowfall & Golden Particles Canvas -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Main Content Stage with Scattered 3D Ornaments Distributed Across the Whole Site -->
-  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 lg:px-14 py-8 sm:py-12 flex flex-col gap-10 sm:gap-14 overflow-visible">
+  <!-- Main Responsive Container -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-10 flex flex-col gap-8 sm:gap-12">
 
-    <!-- SCATTERED 3D ORNAMENT 1: Pomegranate (Top-Right near Header) -->
-    <button type="button" data-ornament="pomegranate" data-depth="1.5" aria-label="انار یلدا" class="scattered-ornament top-2 right-1 sm:top-4 sm:right-2 lg:-right-2 w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 focus:outline-none">
-      <span class="ornament-inner float-a">
-        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
-          <path d="M40 24 L36 11 L45 18 L50 9 L55 18 L64 11 L60 24 Z" fill="url(#pomCrown3d)"/>
-          <circle cx="50" cy="56" r="34" fill="url(#pomGrad3d)"/>
-          <ellipse cx="36" cy="41" rx="11" ry="6.5" transform="rotate(-30 36 41)" fill="rgba(255,255,255,0.42)"/>
-          <ellipse cx="50" cy="84" rx="22" ry="5" fill="rgba(0,0,0,0.28)"/>
-          <circle cx="64" cy="63" r="3.6" fill="#ffe4e6"/>
-          <circle cx="57" cy="69" r="3.1" fill="#fda4af"/>
-          <circle cx="68" cy="55" r="2.7" fill="#fb7185"/>
-          <circle cx="61" cy="59" r="2.2" fill="#fff1f2"/>
-        </svg>
-      </span>
-    </button>
+    <!-- ==================== HEADER SECTION ==================== -->
+    <header class="relative text-center flex flex-col items-center gap-3 pt-6 sm:pt-8 pb-2">
 
-    <!-- SCATTERED 3D ORNAMENT 2: Narcissus Flower (Top-Left near Header) -->
-    <button type="button" data-ornament="narcissus" data-depth="1.7" aria-label="گل نرگس" class="scattered-ornament top-2 left-1 sm:top-4 sm:left-2 lg:-left-2 w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 focus:outline-none">
-      <span class="ornament-inner float-b">
-        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
-          <circle cx="50" cy="42" r="36" fill="url(#narcGlow3d)"/>
-          <path d="M50 56 C49 71 50 83 52 93" stroke="url(#stemGrad3d)" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M50 78 C36 74 28 63 26 54 C37 61 45 68 50 75 Z" fill="url(#stemGrad3d)"/>
-          <path d="M51 82 C65 78 73 69 76 58 C66 65 57 73 51 79 Z" fill="#059669"/>
-          <g transform="translate(50,42)">
-            <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" fill="url(#petal3d)"/>
-            <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(60)" fill="url(#petal3d)"/>
-            <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(120)" fill="url(#petal3d)"/>
-            <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(180)" fill="url(#petal3d)"/>
-            <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(240)" fill="url(#petal3d)"/>
-            <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(300)" fill="url(#petal3d)"/>
-            <circle cx="0" cy="0" r="11" fill="url(#coronaCup3d)" stroke="#ea580c" stroke-width="1.3"/>
-            <circle cx="-2" cy="-2" r="5" fill="#fef9c3" opacity="0.88"/>
-            <circle cx="0" cy="0" r="2.2" fill="#9a3412"/>
-          </g>
-        </svg>
-      </span>
-    </button>
+      <!-- Scattered Element 1: Pomegranate (Header Right) -->
+      <button type="button" data-ornament="pomegranate" aria-label="انار" class="ornament-btn top-0 right-0 sm:top-2 sm:right-2 w-12 h-12 sm:w-20 sm:h-20 focus:outline-none">
+        <span class="ornament-float float-a">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <path d="M40 24 L36 11 L45 18 L50 9 L55 18 L64 11 L60 24 Z" fill="url(#pomCrown)"/>
+            <circle cx="50" cy="56" r="34" fill="url(#pomBody)"/>
+            <ellipse cx="36" cy="41" rx="11" ry="6" transform="rotate(-30 36 41)" fill="rgba(255,255,255,0.42)"/>
+            <circle cx="64" cy="63" r="3.4" fill="#ffe4e6"/>
+            <circle cx="57" cy="69" r="2.9" fill="#fda4af"/>
+            <circle cx="68" cy="55" r="2.5" fill="#fb7185"/>
+          </svg>
+        </span>
+      </button>
 
-    <!-- Hero Header with 3D Rotating Orbital Golden Rings -->
-    <header class="hero-orbit-stage text-center flex flex-col items-center gap-3.5 pt-10 sm:pt-6 pb-2 relative">
-      <div class="hero-orbit-ring" aria-hidden="true"></div>
-      <div class="hero-orbit-ring hero-orbit-ring-2" aria-hidden="true"></div>
+      <!-- Scattered Element 2: Narcissus Flower (Header Left) -->
+      <button type="button" data-ornament="narcissus" aria-label="گل نرگس" class="ornament-btn top-0 left-0 sm:top-2 sm:left-2 w-12 h-12 sm:w-20 sm:h-20 focus:outline-none">
+        <span class="ornament-float float-b">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="42" r="36" fill="url(#narcGlow)"/>
+            <path d="M50 56 C49 71 50 83 52 93" stroke="url(#stemGrad)" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M50 78 C36 74 28 63 26 54 C37 61 45 68 50 75 Z" fill="url(#stemGrad)"/>
+            <g transform="translate(50,42)">
+              <ellipse cx="0" cy="-19" rx="9" ry="15" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(60)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(120)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(180)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(240)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(300)" fill="url(#petalGrad)"/>
+              <circle cx="0" cy="0" r="10.5" fill="url(#coronaGrad)" stroke="#ea580c" stroke-width="1.2"/>
+              <circle cx="-2" cy="-2" r="4.5" fill="#fef9c3" opacity="0.88"/>
+            </g>
+          </svg>
+        </span>
+      </button>
 
-      <div class="relative z-10 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-amber-400/10 border border-amber-300/40 backdrop-blur-xl shadow-[0_12px_30px_-8px_rgba(251,191,36,0.34),inset_0_1px_0_rgba(255,255,255,0.28)]">
-        <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_12px_#fcd34d] animate-pulse"></span>
-        <span class="text-xs sm:text-sm font-semibold text-amber-100 tracking-wide">یلدای علوی • حدیثی از نهج‌البلاغه برای امشب شما</span>
+      <!-- Glowing Badge -->
+      <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-950/60 border border-amber-300/45 shadow-[0_0_24px_rgba(251,191,36,0.22),inset_0_1px_0_rgba(255,235,175,0.3)]">
+        <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+        <span class="text-xs sm:text-sm font-semibold text-amber-100">حدیثی از نهج‌البلاغه برای شب یلدای شما</span>
       </div>
 
-      <h1 class="relative z-10 text-2xl sm:text-4xl md:text-5xl font-black leading-snug sm:leading-tight gold-gradient-text px-4 max-w-3xl">
-        میلاد امیرالمؤمنین علی علیه‌السلام و شب یلدا مبارک
+      <!-- Main Title -->
+      <h1 class="relative z-10 text-3xl sm:text-5xl font-black gold-title tracking-tight mt-1">
+        یلدای علوی
       </h1>
 
-      <p class="relative z-10 text-xs sm:text-sm text-slate-300/85 max-w-xl px-4">
-        با نیت خیر، حکمتی ناب از کلام مولا علی (ع) هدیه بگیرید و با لمس نمادهای درخشان یلدا و گل نرگس، شب را نورانی‌تر کنید.
+      <!-- Exact Greeting Subtitle -->
+      <p class="relative z-10 text-sm sm:text-lg font-bold text-amber-100/95 max-w-2xl px-10 sm:px-4 leading-relaxed">
+        میلاد امیرالمؤمنین علی علیه‌السلام و شب یلدا مبارک
       </p>
     </header>
 
-    <!-- Main 3D Hadith Card Section + Flanking Scattered 3D Ornaments -->
-    <main class="relative stage-3d w-full max-w-4xl mx-auto">
+    <!-- ==================== MAIN 3D HADITH CARD ==================== -->
+    <main class="relative w-full">
 
-      <!-- SCATTERED 3D ORNAMENT 3: Watermelon Slice (Floating Upper-Right of Hadith Card) -->
-      <button type="button" data-ornament="watermelon" data-depth="1.6" aria-label="هندوانه" class="scattered-ornament -top-9 right-2 sm:-top-8 sm:-right-7 lg:-right-12 w-16 h-16 sm:w-24 sm:h-24 focus:outline-none">
-        <span class="ornament-inner float-b">
+      <!-- Scattered Element 3: Watermelon (Desktop Right of Hadith Card / Mobile Top-Right Corner) -->
+      <button type="button" data-ornament="watermelon" aria-label="هندوانه" class="ornament-btn -top-6 right-1 md:top-10 md:-right-12 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 focus:outline-none">
+        <span class="ornament-float float-b">
           <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
             <g transform="rotate(14 50 54)">
-              <path d="M10 42 C10 74 31 89 50 89 C69 89 90 74 90 42 Z" fill="url(#wmRind3d)"/>
+              <path d="M10 42 C10 74 31 89 50 89 C69 89 90 74 90 42 Z" fill="url(#wmRind)"/>
               <path d="M15 42 C15 68 33 82 50 82 C67 82 85 68 85 42 Z" fill="#ecfdf5"/>
-              <path d="M19 42 C19 64 35 77 50 77 C65 77 81 64 81 42 Z" fill="url(#wmFlesh3d)"/>
-              <path d="M25 46 Q50 54 75 46" stroke="rgba(255,255,255,0.38)" stroke-width="3.2" stroke-linecap="round"/>
-              <ellipse cx="37" cy="57" rx="2.4" ry="4.2" transform="rotate(-16 37 57)" fill="#1e1b4b"/>
-              <ellipse cx="50" cy="63" rx="2.4" ry="4.2" fill="#1e1b4b"/>
-              <ellipse cx="63" cy="57" rx="2.4" ry="4.2" transform="rotate(16 63 57)" fill="#1e1b4b"/>
+              <path d="M19 42 C19 64 35 77 50 77 C65 77 81 64 81 42 Z" fill="url(#wmFlesh)"/>
+              <path d="M25 46 Q50 54 75 46" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="37" cy="57" rx="2.4" ry="4" transform="rotate(-16 37 57)" fill="#1e1b4b"/>
+              <ellipse cx="50" cy="63" rx="2.4" ry="4" fill="#1e1b4b"/>
+              <ellipse cx="63" cy="57" rx="2.4" ry="4" transform="rotate(16 63 57)" fill="#1e1b4b"/>
             </g>
           </svg>
         </span>
       </button>
 
-      <!-- SCATTERED 3D ORNAMENT 4: Glowing Yalda Candle (Floating Mid-Left of Hadith Card) -->
-      <button type="button" data-ornament="candle" data-depth="1.3" aria-label="شمع یلدایی" class="scattered-ornament -top-10 left-2 sm:top-1/4 sm:-left-8 lg:-left-12 w-14 h-14 sm:w-22 sm:h-22 md:w-24 md:h-24 focus:outline-none">
-        <span class="ornament-inner float-c">
+      <!-- Scattered Element 4: Lit Candle (Desktop Left of Hadith Card / Mobile Top-Left Corner) -->
+      <button type="button" data-ornament="candle" aria-label="شمع روشن" class="ornament-btn -top-7 left-1 md:top-14 md:-left-12 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 focus:outline-none">
+        <span class="ornament-float float-c">
           <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="26" r="30" fill="url(#candleHalo3d)"/>
-            <g class="candle-flame-group flame-animate">
-              <path d="M50 8 C58 21 61 30 50 39 C39 30 42 21 50 8 Z" fill="url(#flameGrad3d)"/>
+            <circle cx="50" cy="26" r="30" fill="url(#candleGlow)"/>
+            <g class="flame-svg">
+              <path d="M50 8 C58 21 61 30 50 39 C39 30 42 21 50 8 Z" fill="url(#flameGrad)"/>
             </g>
             <rect x="49" y="37" width="2" height="6" rx="1" fill="#451a03"/>
-            <rect x="34" y="43" width="32" height="44" rx="8" fill="url(#waxBody3d)"/>
+            <rect x="34" y="43" width="32" height="44" rx="8" fill="url(#waxBody)"/>
             <path d="M34 48 Q40 59 45 50 Q50 62 56 51 Q61 57 66 48 L66 44 L34 44 Z" fill="#fffbeb" opacity="0.92"/>
-            <ellipse cx="50" cy="87" rx="28" ry="5.5" fill="#92400e"/>
-            <ellipse cx="50" cy="85.2" rx="23" ry="3.4" fill="#fde68a"/>
+            <ellipse cx="50" cy="87" rx="27" ry="5" fill="#92400e"/>
+            <ellipse cx="50" cy="85.2" rx="22" ry="3" fill="#fde68a"/>
           </svg>
         </span>
       </button>
 
-      <!-- SCATTERED 3D ORNAMENT 5: Secondary Pomegranate (Floating Bottom-Left of Hadith Card) -->
-      <button type="button" data-ornament="pomegranate" data-depth="1.2" aria-label="انار یلدا" class="scattered-ornament -bottom-8 left-3 sm:-bottom-7 sm:-left-6 lg:-left-10 w-14 h-14 sm:w-20 sm:h-20 focus:outline-none">
-        <span class="ornament-inner float-d">
-          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
-            <g transform="rotate(-16 50 54)">
-              <path d="M40 24 L36 11 L45 18 L50 9 L55 18 L64 11 L60 24 Z" fill="url(#pomCrown3d)"/>
-              <circle cx="50" cy="56" r="34" fill="url(#pomGrad3d)"/>
-              <ellipse cx="36" cy="41" rx="11" ry="6.5" transform="rotate(-30 36 41)" fill="rgba(255,255,255,0.4)"/>
-              <circle cx="63" cy="64" r="3.4" fill="#ffe4e6"/>
-              <circle cx="56" cy="69" r="2.8" fill="#fda4af"/>
-            </g>
-          </svg>
-        </span>
-      </button>
-
-      <!-- 3D Extruded Prism Hadith Card -->
-      <div id="hadith-card" class="prism-frame-3d">
-        <article class="tilt-card-3d p-5 sm:p-9 md:p-11 overflow-hidden">
-          <!-- Dynamic Glare Layer -->
-          <div class="card-glare" aria-hidden="true"></div>
-
-          <!-- Subtle Arabesque Corner Ornaments -->
-          <svg class="absolute top-3.5 right-3.5 w-14 h-14 text-amber-300/30 pointer-events-none" viewBox="0 0 64 64" fill="none">
-            <path d="M58 6H22C14 6 6 14 6 22V58" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="50" cy="14" r="3" fill="currentColor"/>
-            <path d="M58 18C44 18 34 28 34 42" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
-          </svg>
-          <svg class="absolute bottom-3.5 left-3.5 w-14 h-14 text-amber-300/30 pointer-events-none rotate-180" viewBox="0 0 64 64" fill="none">
-            <path d="M58 6H22C14 6 6 14 6 22V58" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="50" cy="14" r="3" fill="currentColor"/>
-            <path d="M58 18C44 18 34 28 34 42" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
-          </svg>
-
-          <!-- Card Top Controls: Category Filter Pills & Arabic Toggle -->
-          <div class="relative z-10 z-layer-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pb-5 border-b border-amber-300/15">
-            <!-- Category Filter Pills -->
-            <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="دسته‌بندی احادیث">
-              <button type="button" data-cat="همه" class="cat-pill active px-3.5 py-1.5 rounded-xl text-xs font-semibold text-amber-50">همه</button>
-              <button type="button" data-cat="حکمت و زندگی" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">حکمت و زندگی</button>
-              <button type="button" data-cat="آرامش و امید" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">آرامش و امید</button>
-              <button type="button" data-cat="علم و رشد" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">علم و رشد</button>
-              <button type="button" data-cat="اخلاق و دوستی" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">اخلاق و دوستی</button>
-            </div>
-
-            <!-- Show/Hide Arabic Toggle -->
-            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none self-end sm:self-auto shrink-0">
-              <span class="text-xs font-medium text-amber-100/90">نمایش متن عربی</span>
-              <input id="arabic-toggle" type="checkbox" checked class="sr-only" />
-              <span id="arabic-switch-track" class="switch-track w-10 h-5.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 p-0.5 flex items-center shadow-inner">
-                <span id="arabic-switch-thumb" class="switch-thumb w-4 h-4 rounded-full bg-white shadow-md translate-x-0"></span>
-              </span>
-            </label>
+      <!-- 3D Hadith Card -->
+      <article id="hadith-card" class="card-3d-shell p-5 sm:p-8 md:p-10">
+        <!-- Top Controls: Category Pills & Arabic Text Toggle -->
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-amber-300/15">
+          <!-- Category Filter Pills -->
+          <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="دسته‌بندی احادیث">
+            <button type="button" data-cat="همه" class="cat-pill active px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white">همه</button>
+            <button type="button" data-cat="حکمت و زندگی" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">حکمت و زندگی</button>
+            <button type="button" data-cat="آرامش و امید" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">آرامش و امید</button>
+            <button type="button" data-cat="علم و رشد" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">علم و رشد</button>
+            <button type="button" data-cat="اخلاق و دوستی" class="cat-pill px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-200">اخلاق و دوستی</button>
           </div>
 
-          <!-- Hadith Content Stage -->
-          <div class="relative z-10 z-layer-2 hadith-3d-wrap py-8 sm:py-10 text-center">
-            <div id="hadith-body" class="hadith-body flex flex-col items-center gap-5">
-              <!-- Category & Counter Badge -->
-              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-amber-300/35 text-xs font-semibold text-amber-200 shadow-[0_8px_20px_-6px_rgba(225,29,72,0.45)]">
-                <span id="hadith-category-badge">حکمت و زندگی</span>
-                <span class="opacity-40">•</span>
-                <span id="hadith-counter">حدیث ۱ از ۲۴</span>
-              </div>
+          <!-- Toggle Arabic Text Button -->
+          <button id="arabic-toggle-btn" type="button" aria-pressed="true" class="self-end sm:self-auto shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-amber-300/35 bg-amber-500/15 text-amber-100 hover:bg-amber-500/25 transition-colors">
+            <span id="arabic-dot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span>متن عربی</span>
+          </button>
+        </div>
 
-              <!-- Arabic Text -->
-              <p id="hadith-arabic" class="font-arabic text-xl sm:text-2xl md:text-[30px] leading-[2.1] text-amber-200/95 max-w-2xl px-1 drop-shadow-[0_4px_18px_rgba(251,191,36,0.28)]" dir="rtl"></p>
-
-              <!-- Decorative 3D Diamond Divider -->
-              <div class="flex items-center justify-center gap-3 w-52 opacity-75" aria-hidden="true">
-                <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300"></span>
-                <span class="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-amber-200 to-amber-500 shadow-[0_0_12px_rgba(251,191,36,0.85)]"></span>
-                <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300"></span>
-              </div>
-
-              <!-- Persian Translation -->
-              <p id="hadith-persian" class="text-base sm:text-xl md:text-2xl font-bold leading-relaxed sm:leading-loose text-white max-w-2xl px-1 drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]"></p>
-
-              <!-- Exact Verified Source -->
-              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.07] border border-amber-300/30 text-xs sm:text-sm font-semibold text-amber-200 shadow-[0_10px_22px_-8px_rgba(0,0,0,0.75)]">
-                <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                </svg>
-                <span id="hadith-source">نهج‌البلاغه (صبحی صالح)</span>
-              </div>
+        <!-- Hadith Content Area -->
+        <div class="relative z-10 py-7 sm:py-9 text-center">
+          <div id="hadith-body" class="hadith-stage flex flex-col items-center gap-5">
+            <!-- Category & Counter -->
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-rose-950/70 border border-amber-300/30 text-xs font-semibold text-amber-200">
+              <span id="hadith-category-badge">حکمت و زندگی</span>
+              <span class="opacity-40">•</span>
+              <span id="hadith-counter">حدیث ۱ از ۲۴</span>
             </div>
-          </div>
 
-          <!-- Card Action Buttons -->
-          <div class="relative z-10 z-layer-3 pt-5 border-t border-amber-300/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
-            <button id="next-hadith-btn" type="button" class="btn-3d-primary rounded-2xl px-8 py-3.5 text-sm sm:text-base font-extrabold text-white flex items-center justify-center gap-2.5">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/>
+            <!-- Arabic Text -->
+            <p id="hadith-arabic" class="font-arabic text-xl sm:text-2xl md:text-[29px] leading-[2.05] text-amber-200 max-w-2xl px-1" dir="rtl"></p>
+
+            <!-- Golden Diamond Divider -->
+            <div class="flex items-center justify-center gap-3 w-44 opacity-80" aria-hidden="true">
+              <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300"></span>
+              <span class="w-2 h-2 rotate-45 bg-amber-300"></span>
+              <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300"></span>
+            </div>
+
+            <!-- Persian Translation -->
+            <p id="hadith-persian" class="text-base sm:text-xl md:text-2xl font-bold leading-relaxed sm:leading-loose text-white max-w-2xl px-1"></p>
+
+            <!-- Verified Source Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white/[0.06] border border-amber-300/25 text-xs sm:text-sm font-semibold text-amber-200">
+              <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
               </svg>
-              <span>حدیث بعدی</span>
+              <span id="hadith-source">نهج‌البلاغه</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="relative z-10 pt-5 border-t border-amber-300/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button id="next-hadith-btn" type="button" class="btn-3d-primary rounded-2xl px-7 py-3.5 text-sm sm:text-base font-extrabold text-white flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/>
+            </svg>
+            <span>رزق بعدی</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-3 sm:flex sm:items-center">
+            <button id="copy-hadith-btn" type="button" class="btn-3d-secondary rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-semibold text-amber-100 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>کپی متن</span>
             </button>
 
-            <div class="grid grid-cols-2 gap-3 sm:flex sm:items-center">
-              <button id="copy-hadith-btn" type="button" class="btn-3d-glass rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-semibold text-amber-100 flex items-center justify-center gap-2">
-                <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2"/>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                </svg>
-                <span>کپی حدیث</span>
-              </button>
-
-              <button id="download-card-btn" type="button" class="btn-3d-glass rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-semibold text-amber-100 flex items-center justify-center gap-2">
-                <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                <span>ذخیره کارت حدیث</span>
-              </button>
-            </div>
+            <button id="download-card-btn" type="button" class="btn-3d-secondary rounded-2xl px-4 py-3.5 text-xs sm:text-sm font-semibold text-amber-100 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>ذخیره کارت حدیث</span>
+            </button>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </main>
 
-    <!-- Dedicated 3D Mahdavi Poem Card + Scattered 3D Narcissus, Candle & Watermelon -->
-    <section class="relative stage-3d w-full max-w-4xl mx-auto" aria-label="شعر انتظار امام زمان (عج)">
+    <!-- ==================== DEDICATED 3D MAHDAVI POEM CARD ==================== -->
+    <section class="relative w-full" aria-label="شعر انتظار امام زمان (عج)">
 
-      <!-- SCATTERED 3D ORNAMENT 6: Narcissus Flower (Floating Top-Right of Mahdavi Card) -->
-      <button type="button" data-ornament="narcissus" data-depth="1.8" aria-label="گل نرگس" class="scattered-ornament -top-9 right-2 sm:-top-8 sm:-right-7 lg:-right-11 w-16 h-16 sm:w-24 sm:h-24 focus:outline-none">
-        <span class="ornament-inner float-a">
+      <!-- Scattered Element 5: Narcissus Flower (Poem Right) -->
+      <button type="button" data-ornament="narcissus" aria-label="گل نرگس" class="ornament-btn -top-6 right-1 md:top-6 md:-right-12 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 focus:outline-none">
+        <span class="ornament-float float-a">
           <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="42" r="36" fill="url(#narcGlow3d)"/>
-            <path d="M50 56 C51 71 49 83 48 93" stroke="url(#stemGrad3d)" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M50 78 C36 74 28 63 26 54 C37 61 45 68 50 75 Z" fill="url(#stemGrad3d)"/>
+            <circle cx="50" cy="42" r="36" fill="url(#narcGlow)"/>
+            <path d="M50 56 C51 71 49 83 48 93" stroke="url(#stemGrad)" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M50 78 C36 74 28 63 26 54 C37 61 45 68 50 75 Z" fill="url(#stemGrad)"/>
             <g transform="translate(50,42)">
-              <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" fill="url(#petal3d)"/>
-              <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(60)" fill="url(#petal3d)"/>
-              <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(120)" fill="url(#petal3d)"/>
-              <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(180)" fill="url(#petal3d)"/>
-              <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(240)" fill="url(#petal3d)"/>
-              <ellipse cx="0" cy="-19" rx="9.5" ry="15.5" transform="rotate(300)" fill="url(#petal3d)"/>
-              <circle cx="0" cy="0" r="11" fill="url(#coronaCup3d)" stroke="#ea580c" stroke-width="1.3"/>
-              <circle cx="-2" cy="-2" r="5" fill="#fef9c3" opacity="0.88"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(60)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(120)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(180)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(240)" fill="url(#petalGrad)"/>
+              <ellipse cx="0" cy="-19" rx="9" ry="15" transform="rotate(300)" fill="url(#petalGrad)"/>
+              <circle cx="0" cy="0" r="10.5" fill="url(#coronaGrad)" stroke="#ea580c" stroke-width="1.2"/>
+              <circle cx="-2" cy="-2" r="4.5" fill="#fef9c3" opacity="0.88"/>
             </g>
           </svg>
         </span>
       </button>
 
-      <!-- SCATTERED 3D ORNAMENT 7: Glowing Candle (Floating Bottom-Right of Mahdavi Card) -->
-      <button type="button" data-ornament="candle" data-depth="1.4" aria-label="شمع یلدایی" class="scattered-ornament -bottom-8 right-2 sm:-bottom-7 sm:-right-6 lg:-right-10 w-14 h-14 sm:w-20 sm:h-20 focus:outline-none">
-        <span class="ornament-inner float-c">
+      <!-- Scattered Element 6: Pomegranate (Poem Left) -->
+      <button type="button" data-ornament="pomegranate" aria-label="انار" class="ornament-btn -top-6 left-1 md:top-8 md:-left-12 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 focus:outline-none">
+        <span class="ornament-float float-b">
           <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="26" r="30" fill="url(#candleHalo3d)"/>
-            <g class="candle-flame-group flame-animate">
-              <path d="M50 8 C58 21 61 30 50 39 C39 30 42 21 50 8 Z" fill="url(#flameGrad3d)"/>
-            </g>
-            <rect x="49" y="37" width="2" height="6" rx="1" fill="#451a03"/>
-            <rect x="34" y="43" width="32" height="44" rx="8" fill="url(#waxBody3d)"/>
-            <path d="M34 48 Q40 59 45 50 Q50 62 56 51 Q61 57 66 48 L66 44 L34 44 Z" fill="#fffbeb" opacity="0.92"/>
-            <ellipse cx="50" cy="87" rx="28" ry="5.5" fill="#92400e"/>
-            <ellipse cx="50" cy="85.2" rx="23" ry="3.4" fill="#fde68a"/>
-          </svg>
-        </span>
-      </button>
-
-      <!-- SCATTERED 3D ORNAMENT 8: Watermelon Slice (Floating Bottom-Left of Mahdavi Card) -->
-      <button type="button" data-ornament="watermelon" data-depth="1.5" aria-label="هندوانه" class="scattered-ornament -bottom-8 left-2 sm:-bottom-7 sm:-left-6 lg:-left-11 w-14 h-14 sm:w-22 sm:h-22 focus:outline-none">
-        <span class="ornament-inner float-b">
-          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
-            <g transform="rotate(-18 50 54)">
-              <path d="M10 42 C10 74 31 89 50 89 C69 89 90 74 90 42 Z" fill="url(#wmRind3d)"/>
-              <path d="M15 42 C15 68 33 82 50 82 C67 82 85 68 85 42 Z" fill="#ecfdf5"/>
-              <path d="M19 42 C19 64 35 77 50 77 C65 77 81 64 81 42 Z" fill="url(#wmFlesh3d)"/>
-              <path d="M25 46 Q50 54 75 46" stroke="rgba(255,255,255,0.38)" stroke-width="3.2" stroke-linecap="round"/>
-              <ellipse cx="37" cy="57" rx="2.4" ry="4.2" transform="rotate(-16 37 57)" fill="#1e1b4b"/>
-              <ellipse cx="50" cy="63" rx="2.4" ry="4.2" fill="#1e1b4b"/>
-              <ellipse cx="63" cy="57" rx="2.4" ry="4.2" transform="rotate(16 63 57)" fill="#1e1b4b"/>
+            <g transform="rotate(-14 50 54)">
+              <path d="M40 24 L36 11 L45 18 L50 9 L55 18 L64 11 L60 24 Z" fill="url(#pomCrown)"/>
+              <circle cx="50" cy="56" r="34" fill="url(#pomBody)"/>
+              <ellipse cx="36" cy="41" rx="11" ry="6" transform="rotate(-30 36 41)" fill="rgba(255,255,255,0.4)"/>
+              <circle cx="63" cy="64" r="3.2" fill="#ffe4e6"/>
+              <circle cx="56" cy="69" r="2.7" fill="#fda4af"/>
             </g>
           </svg>
         </span>
       </button>
 
-      <!-- 3D Extruded Mahdavi Poem Card -->
-      <div id="mahdavi-card" class="prism-frame-3d mahdavi-prism">
-        <div class="tilt-card-3d mahdavi-card-3d p-7 sm:p-10 text-center overflow-hidden">
-          <div class="card-glare" aria-hidden="true"></div>
+      <!-- 3D Mahdavi Poem Card -->
+      <div id="mahdavi-card" class="mahdavi-card-3d p-6 sm:p-9 text-center">
+        <div class="relative z-10 flex flex-col items-center gap-3.5">
+          <p class="font-arabic text-2xl sm:text-3xl md:text-4xl font-bold leading-relaxed text-amber-100">
+            آفتاب شب یلدای همه
+            <br />
+            تو بیا پاسخ رویای همه
+            <br />
+            <span class="gold-title">یا مهدی جان (عج)</span>
+          </p>
 
-          <div class="relative z-10 z-layer-2 flex flex-col items-center gap-3.5">
-            <p class="font-arabic text-2xl sm:text-3xl md:text-4xl font-bold leading-relaxed text-amber-100 drop-shadow-[0_4px_18px_rgba(251,191,36,0.38)]">
-              آفتاب شب یلدای همه
-              <br />
-              تو بیا پاسخ رویای همه
-              <br />
-              <span class="gold-gradient-text">یا مهدی جان (عج)</span>
-            </p>
-
-            <div class="flex items-center justify-center gap-3 w-44 my-1" aria-hidden="true">
-              <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/80"></span>
-              <span class="w-2 h-2 rotate-45 bg-emerald-300 shadow-[0_0_12px_#6ee7b7]"></span>
-              <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/80"></span>
-            </div>
-
-            <p class="font-arabic text-xl sm:text-2xl md:text-3xl font-bold tracking-wide text-emerald-200 drop-shadow-[0_0_20px_rgba(52,211,153,0.45)]">
-              اللهم عجل لولیک الفرج
-            </p>
+          <div class="flex items-center justify-center gap-3 w-40 my-1" aria-hidden="true">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/80"></span>
+            <span class="w-2 h-2 rotate-45 bg-emerald-300"></span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-amber-300/80"></span>
           </div>
+
+          <p class="font-arabic text-xl sm:text-2xl md:text-3xl font-bold gold-title">
+            اللهم عجل لولیک الفرج
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="text-center pt-4 pb-6 text-xs text-slate-400/80">
-      ساخته‌شده با عشق به مولا امیرالمؤمنین (ع) • شب یلدایتان روشن و پربرکت
+    <!-- ==================== FOOTER WITH BOTTOM CORNER ORNAMENTS ==================== -->
+    <footer class="relative text-center py-6 px-12 text-xs text-slate-400/85">
+      <!-- Scattered Element 7: Lit Candle (Bottom-Right Corner) -->
+      <button type="button" data-ornament="candle" aria-label="شمع روشن" class="ornament-btn bottom-1 right-0 sm:right-2 w-10 h-10 sm:w-14 sm:h-14 focus:outline-none">
+        <span class="ornament-float float-c">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="26" r="30" fill="url(#candleGlow)"/>
+            <g class="flame-svg">
+              <path d="M50 8 C58 21 61 30 50 39 C39 30 42 21 50 8 Z" fill="url(#flameGrad)"/>
+            </g>
+            <rect x="49" y="37" width="2" height="6" rx="1" fill="#451a03"/>
+            <rect x="34" y="43" width="32" height="44" rx="8" fill="url(#waxBody)"/>
+            <ellipse cx="50" cy="87" rx="27" ry="5" fill="#92400e"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Scattered Element 8: Watermelon (Bottom-Left Corner) -->
+      <button type="button" data-ornament="watermelon" aria-label="هندوانه" class="ornament-btn bottom-1 left-0 sm:left-2 w-10 h-10 sm:w-14 sm:h-14 focus:outline-none">
+        <span class="ornament-float float-a">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <g transform="rotate(-16 50 54)">
+              <path d="M10 42 C10 74 31 89 50 89 C69 89 90 74 90 42 Z" fill="url(#wmRind)"/>
+              <path d="M15 42 C15 68 33 82 50 82 C67 82 85 68 85 42 Z" fill="#ecfdf5"/>
+              <path d="M19 42 C19 64 35 77 50 77 C65 77 81 64 81 42 Z" fill="url(#wmFlesh)"/>
+              <ellipse cx="37" cy="57" rx="2.4" ry="4" fill="#1e1b4b"/>
+              <ellipse cx="50" cy="63" rx="2.4" ry="4" fill="#1e1b4b"/>
+              <ellipse cx="63" cy="57" rx="2.4" ry="4" fill="#1e1b4b"/>
+            </g>
+          </svg>
+        </span>
+      </button>
+
+      یلدای علوی • شب یلدایتان روشن به نور ولایت و انتظار
     </footer>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-300/50 text-amber-100 text-xs sm:text-sm font-semibold shadow-[0_14px_34px_rgba(0,0,0,0.7)] backdrop-blur-xl">
-    پیام سیستم
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-2xl bg-[#110c24] border border-amber-300/50 text-amber-100 text-xs sm:text-sm font-semibold shadow-[0_12px_28px_rgba(0,0,0,0.75)]">
+    پیام
   </div>
 
   <script>
     // =========================================================================
-    // ۲۴ حدیث مستند و بررسی‌شده از نهج‌البلاغه (نسخه صبحی صالح)
+    // EXACT 24 VERIFIED NAHJ AL-BALAGHA HADITHS (Sobhi Saleh Edition)
     // =========================================================================
     const HADITHS = [
       {
-        category: "حکمت و زندگی",
-        ar: "كُنْ فِي الْفِتْنَةِ كَابْنِ اللَّبُونِ، لَا ظَهْرٌ فَيُرْكَبَ، وَلَا ضَرْعٌ فَيُحْلَبَ",
-        fa: "در فتنه‌ها همچون شتر دو ساله باش؛ نه پشتی دارد که سواری دهد و نه پستانی که دوشیده شود.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۱"
+        category: "علم و رشد",
+        ar: "الْعِلْمُ وِرَاثَةٌ كَرِيمَةٌ، وَ الْآدَابُ حُلَلٌ مُجَدَّدَةٌ، وَ الْفِكْرُ مِرْآةٌ صَافِيَةٌ.",
+        fa: "دانش میراثی گران‌بها، آداب نیکو لباس‌هایی نو، و اندیشه آینه‌ای شفاف است.",
+        src: "نهج‌البلاغه، حکمت ۵"
+      },
+      {
+        category: "علم و رشد",
+        ar: "لِسَانُ الْعَاقِلِ وَرَاءَ قَلْبِهِ، وَ قَلْبُ الْأَحْمَقِ وَرَاءَ لِسَانِهِ.",
+        fa: "زبان خردمند پشت دل اوست، و دل نادان پشت زبان او.",
+        src: "نهج‌البلاغه، حکمت ۴۰"
+      },
+      {
+        category: "علم و رشد",
+        ar: "لَا غِنَى كَالْعَقْلِ، وَ لَا فَقْرَ كَالْجَهْلِ، وَ لَا مِيرَاثَ كَالْأَدَبِ، وَ لَا ظَهِيرَ كَالْمُشَاوَرَةِ.",
+        fa: "هیچ ثروتی چون عقل، هیچ فقری چون نادانی، هیچ میراثی چون ادب، و هیچ پشتیبانی چون مشورت نیست.",
+        src: "نهج‌البلاغه، حکمت ۵۴"
+      },
+      {
+        category: "علم و رشد",
+        ar: "الْحِكْمَةُ ضَالَّةُ الْمُؤْمِنِ، فَخُذِ الْحِكْمَةَ وَ لَوْ مِنْ أَهْلِ النِّفَاقِ.",
+        fa: "حکمت گمشده مؤمن است؛ پس آن را فراگیر، هرچند از اهل نفاق باشد.",
+        src: "نهج‌البلاغه، حکمت ۸۰"
+      },
+      {
+        category: "علم و رشد",
+        ar: "قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ.",
+        fa: "ارزش هر انسان به اندازه دانایی و هنری است که به نیکی می‌داند.",
+        src: "نهج‌البلاغه، حکمت ۸۱"
+      },
+      {
+        category: "علم و رشد",
+        ar: "الْعِلْمُ خَيْرٌ مِنَ الْمَالِ، الْعِلْمُ يَحْرُسُكَ وَ أَنْتَ تَحْرُسُ الْمَالَ.",
+        fa: "دانش از مال بهتر است؛ زیرا دانش تو را پاسداری می‌کند، در حالی که تو باید نگهبان مال باشی.",
+        src: "نهج‌البلاغه، حکمت ۱۴۷"
       },
       {
         category: "اخلاق و دوستی",
-        ar: "أَزْرَى بِنَفْسِهِ مَنِ اسْتَشْعَرَ الطَّمَعَ، وَرَضِيَ بِالذُّلِّ مَنْ كَشَفَ عَنْ ضُرِّهِ، وَهَانَتْ عَلَيْهِ نَفْسُهُ مَنْ أَمَّرَ عَلَيْهَا لِسَانَهُ",
-        fa: "آن کس که طمع را شعار خود سازد، خویشتن را خوار کرده؛ و کسی که سختی خود را نزد هر کس آشکار سازد، به ذلت تن داده؛ و کسی که زبانش را بر خود حاکم کند، ارزش خود را پایین آورده است.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۲"
+        ar: "صَدْرُ الْعَاقِلِ صُنْدُوقُ سِرِّهِ، وَ الْبَشَاشَةُ حِبَالَةُ الْمَوَدَّةِ، وَ الِاحْتِمَالُ قَبْرُ الْعُيُوبِ.",
+        fa: "سینه خردمند صندوق راز اوست، گشاده‌رویی دام دوستی است، و بردباری پوشاننده عیب‌هاست.",
+        src: "نهج‌البلاغه، حکمت ۶"
       },
       {
-        category: "حکمت و زندگی",
-        ar: "الْبُخْلُ عَارٌ، وَالْجُبْنُ مَنْقَصَةٌ، وَالْفَقْرُ يُخْرِسُ الْفَطِنَ عَنْ حُجَّتِهِ، وَالْمُقِلُّ غَرِيبٌ فِي بَلْدَتِهِ",
-        fa: "بخل ننگ است و ترس نقصان؛ فقر انسانِ زیرک را از بیان دلیلش ناتوان می‌سازد و تهیدست در شهر خویش نیز غریب است.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۳"
+        category: "اخلاق و دوستی",
+        ar: "خَالِطُوا النَّاسَ مُخَالَطَةً إِنْ مِتُّمْ مَعَهَا بَكَوْا عَلَيْكُمْ، وَ إِنْ عِشْتُمْ حَنُّوا إِلَيْكُمْ.",
+        fa: "با مردم چنان معاشرت کنید که اگر از دنیا رفتید بر شما بگریند، و اگر زنده ماندید به شما مهر بورزند.",
+        src: "نهج‌البلاغه، حکمت ۱۰"
+      },
+      {
+        category: "اخلاق و دوستی",
+        ar: "إِذَا قَدَرْتَ عَلَى عَدُوِّكَ فَاجْعَلِ الْعَفْوَ عَنْهُ شُكْراً لِلْقُدْرَةِ عَلَيْهِ.",
+        fa: "آنگاه که بر دشمنت چیره شدی، بخشیدن او را شکرانه پیروزی‌ات قرار ده.",
+        src: "نهج‌البلاغه، حکمت ۱۱"
+      },
+      {
+        category: "اخلاق و دوستی",
+        ar: "أَعْجَزُ النَّاسِ مَنْ عَجَزَ عَنِ اكْتِسَابِ الْإِخْوَانِ، وَ أَعْجَزُ مِنْهُ مَنْ ضَيَّعَ مَنْ ظَفِرَ بِهِ مِنْهُمْ.",
+        fa: "ناتوان‌ترین مردم کسی است که از به دست آوردن دوست ناتوان باشد، و ناتوان‌تر از او کسی است که دوست به دست آورده را از دست بدهد.",
+        src: "نهج‌البلاغه، حکمت ۱۲"
+      },
+      {
+        category: "اخلاق و دوستی",
+        ar: "اجْعَلْ نَفْسَكَ مِيزَاناً فِيمَا بَيْنَكَ وَ بَيْنَ غَيْرِكَ، فَأَحْبِبْ لِغَيْرِكَ مَا تُحِبُّ لِنَفْسِكَ، وَ اكْرَهْ لَهُ مَا تَكْرَهُ لَهَا.",
+        fa: "خود را میان خویش و دیگران ترازو قرار ده؛ پس آنچه برای خود دوست می‌داری برای دیگران نیز دوست بدار، و آنچه برای خود نمی‌پسندی برای دیگران نیز مپسند.",
+        src: "نهج‌البلاغه، نامه ۳۱"
+      },
+      {
+        category: "اخلاق و دوستی",
+        ar: "فَإِنَّهُمْ صِنْفَانِ: إِمَّا أَخٌ لَكَ فِي الدِّينِ، وَ إِمَّا نَظِيرٌ لَكَ فِي الْخَلْقِ.",
+        fa: "مردم دو دسته‌اند: یا برادر دینی تو هستند، و یا در آفرینش همانند تو.",
+        src: "نهج‌البلاغه، نامه ۵۳"
       },
       {
         category: "آرامش و امید",
-        ar: "الْعَجْزُ آفَةٌ، وَالصَّبْرُ شَجَاعَةٌ، وَالزُّهْدُ ثَرْوَةٌ، وَالْوَرَعُ جُنَّةٌ، وَنِعْمَ الْقَرِينُ الرِّضَا",
-        fa: "ناتوانی آفت است، شکیبایی شجاعت است، پارسایی ثروت است، پرهیزگاری سپر است و چه نیکو همنشینی است خشنودی و رضا.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۴"
+        ar: "الْعَجْزُ آفَةٌ، وَ الصَّبْرُ شَجَاعَةٌ، وَ الزُّهْدُ ثَرْوَةٌ، وَ الْوَرَعُ جُنَّةٌ.",
+        fa: "ناتوانی آفت است، شکیبایی شجاعت است، پارسایی ثروت است، و پرهیزگاری سپر نگهدارنده.",
+        src: "نهج‌البلاغه، حکمت ۴"
       },
       {
-        category: "علم و رشد",
-        ar: "الْعِلْمُ وِرَاثَةٌ كَرِيمَةٌ، وَالْآدَابُ حُلَلٌ مُجَدَّدَةٌ، وَالْفِكْرُ مِرْآةٌ صَافِيَةٌ",
-        fa: "دانش میراثی گران‌قدر است، آداب نیکو لباس‌هایی نو و تازه، و اندیشه آینه‌ای شفاف است.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۵"
+        category: "آرامش و امید",
+        ar: "الصَّدَقَةُ دَوَاءٌ مُنْجِحٌ، وَ أَعْمَالُ الْعِبَادِ فِي عَاجِلِهِمْ نُصْبُ أَعْيُنِهِمْ فِي آجِلِهِمْ.",
+        fa: "صدقه دارویی کارساز است، و کردار بندگان در این دنیا، در آخرت پیش چشمانشان خواهد بود.",
+        src: "نهج‌البلاغه، حکمت ۷"
       },
       {
-        category: "اخلاق و دوستی",
-        ar: "صَدْرُ الْعَاقِلِ صُنْدُوقُ سِرِّهِ، وَالْبَشَاشَةُ حِبَالَةُ الْمَوَدَّةِ، وَالِاحْتِمَالُ قَبْرُ الْعُيُوبِ",
-        fa: "سینه خردمند صندوق راز اوست، گشاده‌رویی دام محبت است، و بردباری و گذشت پوشاننده عیب‌هاست.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۶"
+        category: "آرامش و امید",
+        ar: "إِذَا وَصَلَتْ إِلَيْكُمْ أَطْرَافُ النِّعَمِ فَلَا تُنَفِّرُوا أَقْصَاهَا بِقِلَّةِ الشُّكْرِ.",
+        fa: "هرگاه نشانه‌های نعمت به شما رسید، با ناسپاسی بقیه آن را از خود نرانید.",
+        src: "نهج‌البلاغه، حکمت ۱۳"
+      },
+      {
+        category: "آرامش و امید",
+        ar: "الصَّبْرُ صَبْرَانِ: صَبْرٌ عَلَى مَا تَكْرَهُ، وَ صَبْرٌ عَمَّا تُحِبُّ.",
+        fa: "صبر دو گونه است: شکیبایی بر آنچه ناخوش داری، و خویشتن‌داری در برابر آنچه دوست می‌داری.",
+        src: "نهج‌البلاغه، حکمت ۵۵"
+      },
+      {
+        category: "آرامش و امید",
+        ar: "الْقَنَاعَةُ مَالٌ لَا يَنْفَدُ.",
+        fa: "قناعت سرمایه‌ای است که هرگز پایان نمی‌پذیرد.",
+        src: "نهج‌البلاغه، حکمت ۵۷"
+      },
+      {
+        category: "آرامش و امید",
+        ar: "الْعَفَافُ زِينَةُ الْفَقْرِ، وَ الشُّكْرُ زِينَةُ الْغِنَى.",
+        fa: "پاکدامنی زینت تنگدستی است، و سپاسگزاری زینت توانگری.",
+        src: "نهج‌البلاغه، حکمت ۶۸"
       },
       {
         category: "حکمت و زندگی",
-        ar: "الصَّدَقَةُ دَوَاءٌ مُنْجِحٌ، وَأَعْمَالُ الْعِبَادِ فِي عَاجِلِهِمْ نُصْبُ أَعْيُنِهِمْ فِي آجِلِهِمْ",
-        fa: "صدقه دارویی شفابخش و کارساز است، و کردار بندگان در دنیا پیش چشمانشان در آخرت خواهد بود.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۷"
+        ar: "كُنْ فِي الْفِتْنَةِ كَابْنِ اللَّبُونِ، لَا ظَهْرٌ فَيُرْكَبَ، وَ لَا ضَرْعٌ فَيُحْلَبَ.",
+        fa: "در فتنه‌ها همچون شتر دو ساله باش که نه پشتی دارد تا بر آن سوار شوند، و نه پستانی که آن را بدوشند.",
+        src: "نهج‌البلاغه، حکمت ۱"
       },
       {
         category: "حکمت و زندگی",
-        ar: "إِذَا أَقْبَلَتِ الدُّنْيَا عَلَى أَحَدٍ أَعَارَتْهُ مَحَاسِنَ غَيْرِهِ، وَإِذَا أَدْبَرَتْ عَنْهُ سَلَبَتْهُ مَحَاسِنَ نَفْسِهِ",
-        fa: "چون دنیا به کسی رو کند، نیکی‌های دیگران را به او عاریت دهد و چون از او روی گرداند، خوبی‌های خودش را نیز از او می‌رباید.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۹"
-      },
-      {
-        category: "اخلاق و دوستی",
-        ar: "خَالِطُوا النَّاسَ مُخَالَطَةً إِنْ مِتُّمْ مَعَهَا بَكَوْا عَلَيْكُمْ، وَإِنْ عِشْتُمْ حَنُّوا إِلَيْكُمْ",
-        fa: "با مردم چنان معاشرت کنید که اگر بمیرید بر شما بگریند و اگر زنده بمانید مشتاق دیدار شما باشند.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۱۰"
-      },
-      {
-        category: "اخلاق و دوستی",
-        ar: "إِذَا قَدَرْتَ عَلَى عَدُوِّكَ فَاجْعَلِ الْعَفْوَ عَنْهُ شُكْراً لِلْقُدْرَةِ عَلَيْهِ",
-        fa: "آنگاه که بر دشمنت دست یافتی، بخشش او را شکرانه قدرت خود قرار ده.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۱۱"
-      },
-      {
-        category: "اخلاق و دوستی",
-        ar: "أَعْجَزُ النَّاسِ مَنْ عَجَزَ عَنِ اكْتِسَابِ الْإِخْوَانِ، وَأَعْجَزُ مِنْهُ مَنْ ضَيَّعَ مَنْ ظَفِرَ بِهِ مِنْهُمْ",
-        fa: "ناتوان‌ترین مردم کسی است که از به دست آوردن دوستان ناتوان باشد، و ناتوان‌تر از او کسی است که دوستان به دست آورده را از دست بدهد.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۱۲"
-      },
-      {
-        category: "آرامش و امید",
-        ar: "إِذَا وَصَلَتْ إِلَيْكُمْ أَطْرَافُ النِّعَمِ فَلَا تُنَفِّرُوا أَقْصَاهَا بِقِلَّةِ الشُّكْرِ",
-        fa: "آنگاه که نشانه‌های نعمت به شما می‌رسد، با ناسپاسی بقیه آن را از خود دور نسازید.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۱۳"
-      },
-      {
-        category: "علم و رشد",
-        ar: "الْفُرْصَةُ تَمُرُّ مَرَّ السَّحَابِ، فَانْتَهِزُوا فُرَصَ الْخَيْرِ",
-        fa: "فرصت چون ابر می‌گذرد؛ پس فرصت‌های نیک را غنیمت بشمارید.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۲۱"
-      },
-      {
-        category: "آرامش و امید",
-        ar: "الْإِيمَانُ عَلَى أَرْبَعِ دَعَائِمَ: عَلَى الصَّبْرِ، وَالْيَقِينِ، وَالْعَدْلِ، وَالْجِهَادِ",
-        fa: "ایمان بر چهار پایه استوار است: بر شکیبایی، یقین، عدالت و جهاد.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۳۱"
-      },
-      {
-        category: "علم و رشد",
-        ar: "لَا غِنَى كَالْعَقْلِ، وَلَا فَقْرَ كَالْجَهْلِ، وَلَا مِيرَاثَ كَالْأَدَبِ، وَلَا ظَهِيرَ كَالْمُشَاوَرَةِ",
-        fa: "هیچ ثروتی چون عقل نیست، هیچ فقری چون نادانی نیست، هیچ میراثی چون ادب نیست، و هیچ پشتیبانی چون مشورت نیست.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۵۴"
-      },
-      {
-        category: "آرامش و امید",
-        ar: "الصَّبْرُ صَبْرَانِ: صَبْرٌ عَلَى مَا تَكْرَهُ، وَصَبْرٌ عَمَّا تُحِبُّ",
-        fa: "شکیبایی دو گونه است: صبر بر آنچه ناخوش می‌داری، و صبر و خویشتن‌داری از آنچه دوست می‌داری.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۵۵"
-      },
-      {
-        category: "علم و رشد",
-        ar: "قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ",
-        fa: "ارزش هر کس به اندازه چیزی است که به نیکی می‌داند و انجام می‌دهد.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۸۱"
-      },
-      {
-        category: "علم و رشد",
-        ar: "لَا يَرْجُوَنَّ أَحَدٌ مِنْكُمْ إِلَّا رَبَّهُ، وَلَا يَخَافَنَّ إِلَّا ذَنْبَهُ، وَلَا يَسْتَحْيِيَنَّ أَحَدٌ مِنْكُمْ إِذَا سُئِلَ عَمَّا لَا يَعْلَمُ أَنْ يَقُولَ: لَا أَعْلَمُ",
-        fa: "هیچ یک از شما جز به پروردگارش امید نبندد، جز از گناهش نترسد، و هرگاه از چیزی پرسیده شد که نمی‌داند، شرم نکند از اینکه بگوید: نمی‌دانم.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۸۲"
-      },
-      {
-        category: "علم و رشد",
-        ar: "الْعِلْمُ خَيْرٌ مِنَ الْمَالِ، الْعِلْمُ يَحْرُسُكَ وَأَنْتَ تَحْرُسُ الْمَالَ، وَالْمَالُ تَنْقُصُهُ النَّفَقَةُ، وَالْعِلْمُ يَزْكُو عَلَى الْإِنْفَاقِ",
-        fa: "دانش از مال بهتر است؛ دانش تو را نگهبانی می‌کند، در حالی که تو باید نگهبان مال باشی؛ مال با بخشش کاستی می‌گیرد، اما دانش با انفاق و آموزش فزونی می‌یابد.",
-        src: "نهج‌البلاغه (صبحی صالح)، حکمت ۱۴۷"
-      },
-      {
-        category: "اخلاق و دوستی",
-        ar: "أَحْبِبْ لِغَيْرِكَ مَا تُحِبُّ لِنَفْسِكَ، وَاكْرَهْ لَهُ مَا تَكْرَهُ لَهَا",
-        fa: "آنچه برای خود می‌پسندی برای دیگران نیز بپسند، و آنچه برای خود نمی‌پسندی برای دیگران نیز مپسند.",
-        src: "نهج‌البلاغه (صبحی صالح)، نامه ۳۱"
+        ar: "الْفُرْصَةُ تَمُرُّ مَرَّ السَّحَابِ، فَانْتَهِزُوا فُرَصَ الْخَيْرِ.",
+        fa: "فرصت همچون ابر می‌گذرد؛ پس فرصت‌های نیک را غنیمت بشمارید.",
+        src: "نهج‌البلاغه، حکمت ۲۱"
       },
       {
         category: "حکمت و زندگی",
-        ar: "لَا تَكُنْ عَبْدَ غَيْرِكَ وَقَدْ جَعَلَكَ اللَّهُ حُرّاً",
-        fa: "بنده دیگری مباش در حالی که خداوند تو را آزاد آفریده است.",
-        src: "نهج‌البلاغه (صبحی صالح)، نامه ۳۱"
+        ar: "مَنْ حَذَّرَكَ كَمَنْ بَشَّرَكَ.",
+        fa: "کسی که تو را هوشیار سازد و هشدار دهد، همانند کسی است که به تو مژده دهد.",
+        src: "نهج‌البلاغه، حکمت ۵۹"
       },
       {
-        category: "آرامش و امید",
-        ar: "أَحْيِ قَلْبَكَ بِالْمَوْعِظَةِ، وَأَمِتْهُ بِالزَّهَادَةِ، وَقَوِّهِ بِالْيَقِينِ، وَنَوِّرْهُ بِالْحِكْمَةِ",
-        fa: "دلت را با اندرز زنده کن، با پارسایی از هواهای نفسانی برهان، با یقین نیرومند ساز، و با حکمت نورانی گردان.",
-        src: "نهج‌البلاغه (صبحی صالح)، نامه ۳۱"
+        category: "حکمت و زندگی",
+        ar: "لَا تَسْتَحِ مِنْ إِعْطَاءِ الْقَلِيلِ، فَإِنَّ الْحِرْمَانَ أَقَلُّ مِنْهُ.",
+        fa: "از بخشیدن اندک شرم مکن، زیرا محروم ساختن از آن هم کمتر است.",
+        src: "نهج‌البلاغه، حکمت ۶۷"
       },
       {
-        category: "علم و رشد",
-        ar: "فَإِنَّمَا قَلْبُ الْحَدَثِ كَالْأَرْضِ الْخَالِيَةِ، مَا أُلْقِيَ فِيهَا مِنْ شَيْءٍ قَبِلَتْهُ",
-        fa: "همانا دل نوجوان همچون زمین آماده و کشت‌نشده است؛ هر بذری در آن افکنده شود می‌پذیرد.",
-        src: "نهج‌البلاغه (صبحی صالح)، نامه ۳۱"
+        category: "حکمت و زندگی",
+        ar: "مَنِ اسْتَبَدَّ بِرَأْيِهِ هَلَكَ، وَ مَنْ شَاوَرَ الرِّجَالَ شَارَكَهَا فِي عُقُولِهَا.",
+        fa: "هر کس خودرأیی کند هلاک شود، و هر کس با خردمندان مشورت نماید در عقل‌های آنان شریک گردد.",
+        src: "نهج‌البلاغه، حکمت ۱۶۱"
       },
       {
-        category: "اخلاق و دوستی",
-        ar: "فَإِنَّهُمْ صِنْفَانِ: إِمَّا أَخٌ لَكَ فِي الدِّينِ، وَإِمَّا نَظِيرٌ لَكَ فِي الْخَلْقِ",
-        fa: "مردم دو دسته‌اند: یا برادر دینی تو هستند، یا در آفرینش همسان تو.",
-        src: "نهج‌البلاغه (صبحی صالح)، نامه ۵۳"
+        category: "حکمت و زندگی",
+        ar: "لَا تَكُنْ عَبْدَ غَيْرِكَ وَ قَدْ جَعَلَكَ اللَّهُ حُرّاً.",
+        fa: "بنده دیگری مباش، در حالی که خداوند تو را آزاد آفریده است.",
+        src: "نهج‌البلاغه، نامه ۳۱"
       }
     ];
 
     // =========================================================================
-    // Application State
+    // Application State & Helpers
     // =========================================================================
     let activeCategory = "همه";
     let showArabic = true;
-    let sfxEnabled = true;
     let currentHadithIndex = -1;
     const shownByCategory = {};
 
-    // Helper: Convert Latin digits to Persian digits
     function toFaDigits(num) {
       return String(num).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     }
 
-    // Toast Notification
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -1068,15 +831,15 @@
       toastTimer = setTimeout(() => {
         toast.classList.add("opacity-0", "translate-y-6");
         toast.classList.remove("opacity-100", "translate-y-0");
-      }, 2800);
+      }, 2600);
     }
 
     // =========================================================================
-    // Web Audio API: Interactive Sound Effects Only (No Ambient Music)
+    // Silent-Background Web Audio API Sound Effects (Unlocked on first gesture)
     // =========================================================================
     let audioCtx = null;
-    function getAudioCtx() {
-      if (!sfxEnabled) return null;
+
+    function unlockAudio() {
       try {
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1092,100 +855,64 @@
       }
     }
 
-    function playTone(freq, startTime, duration, type = "sine", peakGain = 0.12) {
-      const ctx = getAudioCtx();
+    window.addEventListener("pointerdown", unlockAudio, { once: true, passive: true });
+
+    function playTone(freq, startTime, duration, type = "sine", peakGain = 0.09) {
+      const ctx = unlockAudio();
       if (!ctx) return;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, startTime);
       gain.gain.setValueAtTime(0.0001, startTime);
-      gain.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(startTime);
-      osc.stop(startTime + duration + 0.04);
+      osc.stop(startTime + duration + 0.03);
     }
 
-    // Santur / Persian Harp Chime for Next Hadith
-    function playSanturChime() {
-      const ctx = getAudioCtx();
+    // Persian Santoor / Harp Arpeggio for New Hadith
+    function playSantoorArpeggio() {
+      const ctx = unlockAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const notes = [392.0, 440.0, 523.25, 659.25, 783.99];
-      notes.forEach((f, i) => playTone(f, now + i * 0.055, 0.75, "triangle", 0.09));
+      [392.0, 440.0, 523.25, 659.25, 783.99].forEach((f, i) => {
+        playTone(f, now + i * 0.055, 0.65, "triangle", 0.075);
+      });
     }
 
-    // Bright Chime for Pomegranate
-    function playPomegranateSound() {
-      const ctx = getAudioCtx();
+    // Bright Chime for Pomegranate / Watermelon / Narcissus
+    function playBrightChime(offset = 0) {
+      const ctx = unlockAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
-      [587.33, 739.99, 880.0, 1174.66].forEach((f, i) => playTone(f, now + i * 0.045, 0.55, "sine", 0.09));
+      const base = [523.25, 659.25, 783.99, 1046.5];
+      base.forEach((f, i) => {
+        playTone(f * (1 + offset), now + i * 0.05, 0.55, "sine", 0.07);
+      });
     }
 
-    // Playful Melodic Pluck for Watermelon
-    function playWatermelonSound() {
-      const ctx = getAudioCtx();
+    // Soft Warm Shimmer for Candle
+    function playCandleShimmer() {
+      const ctx = unlockAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
-      [440, 554.37, 659.25].forEach((f, i) => playTone(f, now + i * 0.06, 0.38, "triangle", 0.1));
+      playTone(293.66, now, 0.5, "sine", 0.065);
+      playTone(440.0, now + 0.06, 0.55, "triangle", 0.05);
+      playTone(587.33, now + 0.12, 0.6, "sine", 0.045);
     }
 
-    // Cozy Flame Swoosh for Candle
-    function playCandleSwoosh() {
-      const ctx = getAudioCtx();
+    // Delicate Tick for Filter / Copy / Save Buttons
+    function playTick() {
+      const ctx = unlockAudio();
       if (!ctx) return;
-      const now = ctx.currentTime;
-      const bufferSize = ctx.sampleRate * 0.35;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(320, now);
-      filter.frequency.exponentialRampToValueAtTime(1100, now + 0.15);
-      filter.frequency.exponentialRampToValueAtTime(240, now + 0.34);
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.14, now + 0.1);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      noise.start(now);
-      playTone(261.63, now + 0.05, 0.45, "sine", 0.06);
-    }
-
-    // Serene Persian Harp Chord for Narcissus Flower (گل نرگس)
-    function playNarcissusChime() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const chord = [523.25, 659.25, 783.99, 987.77, 1046.5];
-      chord.forEach((f, i) => playTone(f, now + i * 0.07, 1.1, "sine", 0.075));
-    }
-
-    // Subtle UI Click & Golden Bell
-    function playUiClick() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      playTone(620, ctx.currentTime, 0.08, "sine", 0.06);
-    }
-
-    function playGoldenBell() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      playTone(880, now, 0.55, "sine", 0.09);
-      playTone(1318.5, now + 0.04, 0.7, "sine", 0.06);
+      playTone(680, ctx.currentTime, 0.07, "sine", 0.055);
     }
 
     // =========================================================================
-    // Hadith Selection & Rendering (Non-Repeating Random)
+    // Non-Repeating Random Hadith Logic
     // =========================================================================
     function getFilteredIndices(category) {
       const list = [];
@@ -1217,11 +944,11 @@
         currentHadithIndex = index;
         const h = HADITHS[index];
         const pool = getFilteredIndices(activeCategory);
-        const posInPool = pool.indexOf(index) + 1;
+        const pos = pool.indexOf(index) + 1;
 
         document.getElementById("hadith-category-badge").textContent = h.category;
         document.getElementById("hadith-counter").textContent =
-          `حدیث ${toFaDigits(posInPool)} از ${toFaDigits(pool.length)}`;
+          `حدیث ${toFaDigits(pos)} از ${toFaDigits(pool.length)}`;
 
         const arEl = document.getElementById("hadith-arabic");
         arEl.textContent = h.ar;
@@ -1236,224 +963,160 @@
         return;
       }
 
-      bodyEl.classList.add("hadith-flip-out");
+      bodyEl.classList.add("hadith-out");
       setTimeout(() => {
         updateDOM();
-        bodyEl.classList.remove("hadith-flip-out");
-      }, 240);
+        bodyEl.classList.remove("hadith-out");
+      }, 210);
     }
 
     // =========================================================================
-    // Interactive 3D Tilt & Specular Sheen for Cards
+    // Desktop-Only Gentle 3D Tilt (Throttled via rAF, Disabled on Touch/Mobile)
     // =========================================================================
-    function attach3DTilt(frameEl, maxTilt = 9) {
-      if (!frameEl) return;
-      const updateTilt = (clientX, clientY) => {
-        const rect = frameEl.getBoundingClientRect();
-        const x = (clientX - rect.left) / rect.width;
-        const y = (clientY - rect.top) / rect.height;
-        const rotateY = (x - 0.5) * (maxTilt * 2);
-        const rotateX = (0.5 - y) * (maxTilt * 2);
-        frameEl.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`;
-        frameEl.style.setProperty("--glare-x", `${(x * 100).toFixed(1)}%`);
-        frameEl.style.setProperty("--glare-y", `${(y * 100).toFixed(1)}%`);
-        frameEl.classList.add("is-tilting");
+    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    function attachDesktopTilt(el, maxDeg = 5) {
+      if (!el || !isFinePointer) return;
+      let rafId = null;
+      let targetX = 0;
+      let targetY = 0;
+
+      const applyTilt = () => {
+        el.style.transform = `perspective(1000px) rotateX(${targetX.toFixed(2)}deg) rotateY(${targetY.toFixed(2)}deg)`;
+        rafId = null;
       };
 
-      const resetTilt = () => {
-        frameEl.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0px)";
-        frameEl.classList.remove("is-tilting");
-      };
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetY = nx * (maxDeg * 2);
+        targetX = -ny * (maxDeg * 2);
+        if (!rafId) rafId = requestAnimationFrame(applyTilt);
+      });
 
-      frameEl.addEventListener("mousemove", (e) => updateTilt(e.clientX, e.clientY));
-      frameEl.addEventListener("mouseleave", resetTilt);
-      frameEl.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches[0]) {
-          updateTilt(e.touches[0].clientX, e.touches[0].clientY);
+      el.addEventListener("mouseleave", () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
         }
-      }, { passive: true });
-      frameEl.addEventListener("touchend", resetTilt);
+        el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+      });
     }
 
-    attach3DTilt(document.getElementById("hadith-card"), 8);
-    attach3DTilt(document.getElementById("mahdavi-card"), 9);
+    attachDesktopTilt(document.getElementById("hadith-card"), 4.5);
+    attachDesktopTilt(document.getElementById("mahdavi-card"), 4.5);
 
     // =========================================================================
-    // Fullscreen True-3D Perspective Stardust, Snowfall, Bokeh & Click Bursts
+    // Lightweight 10-Particle CSS Sparkle Burst on Ornament Click
+    // =========================================================================
+    const SPARKLE_COLORS = {
+      pomegranate: ["#fb7185", "#e11d48", "#fde68a", "#ffffff"],
+      watermelon: ["#34d399", "#fb7185", "#fde68a", "#ffffff"],
+      candle: ["#fde047", "#f59e0b", "#fb923c", "#ffffff"],
+      narcissus: ["#ffffff", "#fef3c7", "#fbbf24", "#6ee7b7"]
+    };
+
+    function spawnCssSparkles(x, y, type) {
+      const palette = SPARKLE_COLORS[type] || SPARKLE_COLORS.pomegranate;
+      const frag = document.createDocumentFragment();
+      const dots = [];
+
+      for (let i = 0; i < 10; i++) {
+        const dot = document.createElement("span");
+        dot.className = "sparkle-dot";
+        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+        const dist = 28 + Math.random() * 36;
+        dot.style.left = `${x - 3.5}px`;
+        dot.style.top = `${y - 3.5}px`;
+        dot.style.backgroundColor = palette[i % palette.length];
+        dot.style.setProperty("--tx", `${(Math.cos(angle) * dist).toFixed(1)}px`);
+        dot.style.setProperty("--ty", `${(Math.sin(angle) * dist).toFixed(1)}px`);
+        frag.appendChild(dot);
+        dots.push(dot);
+      }
+
+      document.body.appendChild(frag);
+      setTimeout(() => {
+        dots.forEach((d) => d.remove());
+      }, 680);
+    }
+
+    // =========================================================================
+    // Ultra-Lightweight Background Canvas (Max 40 Particles, No shadowBlur)
     // =========================================================================
     const bgCanvas = document.getElementById("bg-canvas");
-    const bgCtx = bgCanvas.getContext("2d");
-    const scatteredOrnaments = Array.from(document.querySelectorAll(".scattered-ornament"));
-    let cw = 0, ch = 0;
-    const stars3D = [];
-    const bokehLights = [];
-    const burstParticles = [];
-    let pointerOffsetX = 0, pointerOffsetY = 0;
-    let smoothPtrX = 0, smoothPtrY = 0;
+    const bgCtx = bgCanvas.getContext("2d", { alpha: true });
+    const particles = [];
+    let cw = 0;
+    let ch = 0;
+    let canvasRafId = null;
 
-    function resizeBgCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resizeCanvas() {
       cw = window.innerWidth;
       ch = window.innerHeight;
-      bgCanvas.width = cw * dpr;
-      bgCanvas.height = ch * dpr;
+      const dpr = cw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      bgCanvas.width = Math.floor(cw * dpr);
+      bgCanvas.height = Math.floor(ch * dpr);
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function initSceneParticles() {
-      stars3D.length = 0;
-      bokehLights.length = 0;
-      const count = cw < 640 ? 68 : 120;
+    function initParticles() {
+      particles.length = 0;
+      const count = cw < 768 ? 28 : 40;
       for (let i = 0; i < count; i++) {
-        stars3D.push({
-          x: (Math.random() - 0.5) * cw * 1.8,
-          y: (Math.random() - 0.5) * ch * 1.8,
-          z: Math.random() * 900 + 80,
-          vz: Math.random() * 1.1 + 0.35,
-          vy: Math.random() * 0.45 + 0.15,
-          isGold: Math.random() > 0.45,
-          phase: Math.random() * Math.PI * 2
-        });
-      }
-      for (let i = 0; i < 18; i++) {
-        bokehLights.push({
+        const isGold = i % 3 === 0;
+        particles.push({
           x: Math.random() * cw,
           y: Math.random() * ch,
-          r: Math.random() * 44 + 18,
-          vy: -(Math.random() * 0.25 + 0.08),
-          hue: i % 3 === 0 ? "251, 191, 36" : i % 3 === 1 ? "225, 29, 72" : "52, 211, 153",
-          alpha: Math.random() * 0.11 + 0.03,
-          phase: Math.random() * Math.PI * 2
+          r: isGold ? 1.5 + Math.random() * 1.5 : 1.1 + Math.random() * 1.6,
+          vy: 0.25 + Math.random() * 0.55,
+          vx: (Math.random() - 0.5) * 0.28,
+          fill: isGold
+            ? `rgba(253, 230, 138, ${(0.35 + Math.random() * 0.45).toFixed(2)})`
+            : `rgba(248, 250, 252, ${(0.28 + Math.random() * 0.45).toFixed(2)})`
         });
       }
     }
 
-    function spawnBurst(x, y, type) {
-      const palettes = {
-        pomegranate: ["#e11d48", "#fb7185", "#be123c", "#fbbf24", "#fde68a"],
-        watermelon: ["#e11d48", "#10b981", "#34d399", "#fb7185", "#fef08a"],
-        candle: ["#fbbf24", "#f97316", "#fde047", "#ffffff", "#ef4444"],
-        narcissus: ["#ffffff", "#fef3c7", "#fde047", "#f59e0b", "#6ee7b7"]
-      };
-      const colors = palettes[type] || palettes.pomegranate;
-      const count = 34;
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.42;
-        const speed = Math.random() * 5.6 + 2.0;
-        burstParticles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - (type === "candle" ? 2.4 : 1.1),
-          size: type === "narcissus" ? Math.random() * 5.5 + 3.2 : Math.random() * 4.5 + 2.2,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          life: 1,
-          decay: Math.random() * 0.017 + 0.013,
-          gravity: type === "candle" ? -0.04 : 0.09,
-          shape: type === "narcissus" ? "petal" : "circle",
-          rot: Math.random() * Math.PI * 2
-        });
+    function renderCanvasFrame() {
+      if (document.hidden) {
+        canvasRafId = null;
+        return;
       }
-    }
 
-    function animateBg(time) {
       bgCtx.clearRect(0, 0, cw, ch);
-
-      // Smooth pointer interpolation for liquid 3D parallax
-      smoothPtrX += (pointerOffsetX - smoothPtrX) * 0.06;
-      smoothPtrY += (pointerOffsetY - smoothPtrY) * 0.06;
-
-      // Apply 3D depth parallax to all scattered ornaments
-      for (const el of scatteredOrnaments) {
-        const depth = parseFloat(el.dataset.depth || "1.2");
-        el.style.setProperty("--px", `${(smoothPtrX * depth * -26).toFixed(1)}px`);
-        el.style.setProperty("--py", `${(smoothPtrY * depth * -20).toFixed(1)}px`);
-      }
-
-      // Soft Volumetric Bokeh Orbs
-      for (const b of bokehLights) {
-        b.y += b.vy;
-        if (b.y < -b.r * 2) {
-          b.y = ch + b.r * 2;
-          b.x = Math.random() * cw;
-        }
-        const pulse = 0.72 + Math.sin(time * 0.0014 + b.phase) * 0.28;
-        const grad = bgCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-        grad.addColorStop(0, `rgba(${b.hue}, ${(b.alpha * pulse).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${b.hue}, 0)`);
-        bgCtx.fillStyle = grad;
-        bgCtx.beginPath();
-        bgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        bgCtx.fill();
-      }
-
-      // True 3D Perspective Snowflakes & Golden Stardust
-      const focal = 420;
-      const halfW = cw / 2;
-      const halfH = ch / 2;
-      for (const s of stars3D) {
-        s.z -= s.vz;
-        s.y += s.vy;
-        if (s.z < 40 || s.y > ch) {
-          s.z = 940;
-          s.x = (Math.random() - 0.5) * cw * 1.8;
-          s.y = (Math.random() - 0.5) * ch * 1.6;
-        }
-        const scale = focal / s.z;
-        const sx = halfW + (s.x + smoothPtrX * 260) * scale;
-        const sy = halfH + (s.y + smoothPtrY * 180) * scale;
-        if (sx < -20 || sx > cw + 20 || sy < -20 || sy > ch + 20) continue;
-
-        const r = Math.max(0.6, Math.min(3.8, scale * 2.1));
-        const twinkle = 0.68 + Math.sin(time * 0.002 + s.phase) * 0.32;
-        const alpha = Math.min(0.9, scale * 0.72) * twinkle;
-        bgCtx.fillStyle = s.isGold
-          ? `rgba(254, 240, 138, ${alpha.toFixed(3)})`
-          : `rgba(248, 250, 252, ${alpha.toFixed(3)})`;
-        bgCtx.beginPath();
-        bgCtx.arc(sx, sy, r, 0, Math.PI * 2);
-        bgCtx.fill();
-      }
-
-      // Click Burst Particles
-      for (let i = burstParticles.length - 1; i >= 0; i--) {
-        const p = burstParticles[i];
-        p.x += p.vx;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
         p.y += p.vy;
-        p.vy += p.gravity;
-        p.life -= p.decay;
-        p.rot += 0.08;
-        if (p.life <= 0) {
-          burstParticles.splice(i, 1);
-          continue;
+        p.x += p.vx;
+        if (p.y > ch + 6) {
+          p.y = -6;
+          p.x = Math.random() * cw;
+        } else if (p.x < -6) {
+          p.x = cw + 6;
+        } else if (p.x > cw + 6) {
+          p.x = -6;
         }
-        bgCtx.save();
-        bgCtx.globalAlpha = Math.max(0, p.life);
-        bgCtx.fillStyle = p.color;
-        bgCtx.translate(p.x, p.y);
-        bgCtx.rotate(p.rot);
+        bgCtx.fillStyle = p.fill;
         bgCtx.beginPath();
-        if (p.shape === "petal") {
-          bgCtx.ellipse(0, 0, p.size * 1.4, p.size * 0.65, 0, 0, Math.PI * 2);
-        } else {
-          bgCtx.arc(0, 0, p.size, 0, Math.PI * 2);
-        }
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         bgCtx.fill();
-        bgCtx.restore();
       }
 
-      requestAnimationFrame(animateBg);
+      canvasRafId = requestAnimationFrame(renderCanvasFrame);
     }
 
-    window.addEventListener("mousemove", (e) => {
-      pointerOffsetX = (e.clientX / (cw || 1) - 0.5);
-      pointerOffsetY = (e.clientY / (ch || 1) - 0.5);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !canvasRafId) {
+        canvasRafId = requestAnimationFrame(renderCanvasFrame);
+      }
     });
 
     // =========================================================================
-    // Story-Ready 1080x1350 Hadith Card PNG Generator (HTML5 Canvas)
+    // Offscreen 1080x1350 Story Card PNG Generator
     // =========================================================================
-    function wrapText(ctx, text, maxWidth) {
+    function wrapLines(ctx, text, maxWidth) {
       const words = text.split(/\s+/);
       const lines = [];
       let line = "";
@@ -1479,28 +1142,28 @@
       canvas.height = 1350;
       const ctx = canvas.getContext("2d");
 
-      // Deep Yalda-Alavi Gradient Background
+      // Deep Nocturnal Yalda Gradient
       const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-      bg.addColorStop(0, "#060918");
-      bg.addColorStop(0.5, "#150a26");
-      bg.addColorStop(1, "#240917");
+      bg.addColorStop(0, "#050814");
+      bg.addColorStop(0.5, "#140924");
+      bg.addColorStop(1, "#210815");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 1080, 1350);
 
-      // Soft Aura Glows
-      const glow1 = ctx.createRadialGradient(220, 220, 20, 220, 220, 420);
-      glow1.addColorStop(0, "rgba(225, 29, 72, 0.25)");
-      glow1.addColorStop(1, "rgba(225, 29, 72, 0)");
-      ctx.fillStyle = glow1;
+      // Subtle Ruby & Gold Corner Glows
+      const g1 = ctx.createRadialGradient(200, 200, 10, 200, 200, 420);
+      g1.addColorStop(0, "rgba(225, 29, 72, 0.24)");
+      g1.addColorStop(1, "rgba(225, 29, 72, 0)");
+      ctx.fillStyle = g1;
       ctx.fillRect(0, 0, 1080, 1350);
 
-      const glow2 = ctx.createRadialGradient(860, 1120, 20, 860, 1120, 460);
-      glow2.addColorStop(0, "rgba(251, 191, 36, 0.18)");
-      glow2.addColorStop(1, "rgba(251, 191, 36, 0)");
-      ctx.fillStyle = glow2;
+      const g2 = ctx.createRadialGradient(880, 1140, 10, 880, 1140, 440);
+      g2.addColorStop(0, "rgba(251, 191, 36, 0.18)");
+      g2.addColorStop(1, "rgba(251, 191, 36, 0)");
+      ctx.fillStyle = g2;
       ctx.fillRect(0, 0, 1080, 1350);
 
-      // Double Metallic Gold Arabesque Frame
+      // Double Golden Frame
       ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
       ctx.lineWidth = 4;
       ctx.strokeRect(48, 48, 984, 1254);
@@ -1508,92 +1171,66 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(66, 66, 948, 1218);
 
-      // Decorative Narcissus & Pomegranate Accents on Canvas
-      // Top-Right Narcissus Blossom
-      ctx.save();
-      ctx.translate(930, 135);
-      for (let i = 0; i < 6; i++) {
-        ctx.rotate(Math.PI / 3);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        ctx.beginPath();
-        ctx.ellipse(0, -24, 10, 18, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = "#f59e0b";
-      ctx.beginPath();
-      ctx.arc(0, 0, 12, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Top-Left Ruby Pomegranate Accent
-      ctx.save();
-      ctx.translate(150, 135);
-      ctx.fillStyle = "#e11d48";
-      ctx.beginPath();
-      ctx.arc(0, 0, 28, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.3)";
-      ctx.beginPath();
-      ctx.ellipse(-9, -10, 8, 5, -0.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Header Greeting
+      // Header
       ctx.direction = "rtl";
       ctx.textAlign = "center";
       ctx.fillStyle = "#fde68a";
-      ctx.font = "800 36px Vazirmatn, sans-serif";
-      ctx.fillText("میلاد امیرالمؤمنین علی علیه‌السلام و شب یلدا مبارک", 540, 240);
+      ctx.font = "900 54px Vazirmatn, sans-serif";
+      ctx.fillText("یلدای علوی", 540, 185);
 
-      // Category Pill
-      ctx.fillStyle = "rgba(225, 29, 72, 0.25)";
+      ctx.fillStyle = "#fef3c7";
+      ctx.font = "700 28px Vazirmatn, sans-serif";
+      ctx.fillText("میلاد امیرالمؤمنین علی علیه‌السلام و شب یلدا مبارک", 540, 245);
+
+      // Category Badge
+      ctx.fillStyle = "rgba(190, 18, 60, 0.35)";
       ctx.beginPath();
-      ctx.roundRect(390, 285, 300, 52, 26);
+      ctx.roundRect(390, 290, 300, 50, 25);
       ctx.fill();
       ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = "#fef3c7";
+      ctx.fillStyle = "#fde68a";
       ctx.font = "600 24px Vazirmatn, sans-serif";
-      ctx.fillText(h.category, 540, 319);
+      ctx.fillText(h.category, 540, 323);
 
-      // Hadith Content (Arabic if enabled + Persian)
-      let yCursor = 435;
+      // Arabic Text
+      let y = 435;
       if (showArabic) {
         ctx.fillStyle = "#fde68a";
         ctx.font = "700 42px Amiri, serif";
-        const arLines = wrapText(ctx, h.ar, 840);
+        const arLines = wrapLines(ctx, h.ar, 840);
         arLines.forEach((line) => {
-          ctx.fillText(line, 540, yCursor);
-          yCursor += 68;
+          ctx.fillText(line, 540, y);
+          y += 68;
         });
-        yCursor += 30;
+        y += 28;
       }
 
       // Gold Divider
       ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(390, yCursor - 10);
-      ctx.lineTo(690, yCursor - 10);
+      ctx.moveTo(390, y - 10);
+      ctx.lineTo(690, y - 10);
       ctx.stroke();
-      yCursor += 55;
+      y += 55;
 
       // Persian Translation
       ctx.fillStyle = "#ffffff";
       ctx.font = "700 38px Vazirmatn, sans-serif";
-      const faLines = wrapText(ctx, h.fa, 840);
+      const faLines = wrapLines(ctx, h.fa, 840);
       faLines.forEach((line) => {
-        ctx.fillText(line, 540, yCursor);
-        yCursor += 64;
+        ctx.fillText(line, 540, y);
+        y += 64;
       });
 
       // Exact Source
       ctx.fillStyle = "#fcd34d";
       ctx.font = "600 28px Vazirmatn, sans-serif";
-      ctx.fillText(h.src, 540, Math.min(yCursor + 60, 1110));
+      ctx.fillText(h.src, 540, Math.min(y + 60, 1110));
 
-      // Footer: اللهم عجل لولیک الفرج
+      // Footer
       ctx.fillStyle = "#a7f3d0";
       ctx.font = "700 38px Amiri, serif";
       ctx.fillText("اللهم عجل لولیک الفرج", 540, 1218);
@@ -1602,15 +1239,15 @@
       link.download = `yalda-alavi-hadith-${currentHadithIndex + 1}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
-      playGoldenBell();
-      showToast("کارت گرافیکی حدیث (۱۰۸۰×۱۳۵۰) با موفقیت ذخیره شد");
+      playTick();
+      showToast("کارت گرافیکی حدیث (۱۰۸۰×۱۳۵۰) ذخیره شد");
     }
 
     // =========================================================================
-    // Event Listeners & Initialization
+    // Event Listeners
     // =========================================================================
     document.getElementById("next-hadith-btn").addEventListener("click", () => {
-      playSanturChime();
+      playSantoorArpeggio();
       renderHadith(pickNextHadithIndex(activeCategory), true);
     });
 
@@ -1623,34 +1260,28 @@
       document.querySelectorAll("#category-filters .cat-pill").forEach((b) => {
         b.classList.toggle("active", b === btn);
       });
-      playUiClick();
+      playTick();
       renderHadith(pickNextHadithIndex(activeCategory), true);
     });
 
-    const arabicToggle = document.getElementById("arabic-toggle");
-    const arabicTrack = document.getElementById("arabic-switch-track");
-    const arabicThumb = document.getElementById("arabic-switch-thumb");
-    arabicToggle.addEventListener("change", () => {
-      showArabic = arabicToggle.checked;
+    const arabicToggleBtn = document.getElementById("arabic-toggle-btn");
+    const arabicDot = document.getElementById("arabic-dot");
+    arabicToggleBtn.addEventListener("click", () => {
+      showArabic = !showArabic;
+      arabicToggleBtn.setAttribute("aria-pressed", String(showArabic));
       document.getElementById("hadith-arabic").classList.toggle("hidden", !showArabic);
-      if (showArabic) {
-        arabicTrack.classList.add("from-rose-600", "to-amber-500");
-        arabicTrack.classList.remove("bg-slate-700");
-        arabicThumb.style.transform = "translateX(0px)";
-      } else {
-        arabicTrack.classList.remove("from-rose-600", "to-amber-500");
-        arabicTrack.classList.add("bg-slate-700");
-        arabicThumb.style.transform = "translateX(-18px)";
-      }
-      playUiClick();
+      arabicToggleBtn.classList.toggle("bg-amber-500/15", showArabic);
+      arabicToggleBtn.classList.toggle("bg-white/5", !showArabic);
+      arabicDot.classList.toggle("bg-amber-300", showArabic);
+      arabicDot.classList.toggle("bg-slate-500", !showArabic);
+      playTick();
     });
 
-    // Copy Hadith (iFrame-safe using execCommand fallback)
     document.getElementById("copy-hadith-btn").addEventListener("click", () => {
       const h = HADITHS[currentHadithIndex];
       if (!h) return;
       const text = [
-        "میلاد امیرالمؤمنین علی علیه‌السلام و شب یلدا مبارک",
+        "یلدای علوی | میلاد امیرالمؤمنین علی علیه‌السلام و شب یلدا مبارک",
         "",
         showArabic ? h.ar : null,
         h.fa,
@@ -1659,63 +1290,68 @@
         "اللهم عجل لولیک الفرج"
       ].filter((line) => line !== null).join("\n");
 
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
       try {
         document.execCommand("copy");
-        playGoldenBell();
-        showToast("حدیث با منبع دقیق در حافظه کپی شد");
+        playTick();
+        showToast("متن حدیث با منبع دقیق کپی شد");
       } catch (err) {
         showToast("خطا در کپی کردن متن");
       } finally {
-        document.body.removeChild(textarea);
+        document.body.removeChild(ta);
       }
     });
 
     document.getElementById("download-card-btn").addEventListener("click", downloadHadithCard);
 
-    // Scattered Interactive 3D Ornaments Click Handlers
+    // Scattered 3D Ornaments Click Handlers
     document.querySelectorAll("button[data-ornament]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const type = btn.dataset.ornament;
         const rect = btn.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        spawnBurst(cx, cy, type);
 
+        // Crisp bounce animation
+        const inner = btn.querySelector(".ornament-float");
+        if (inner) {
+          inner.classList.remove("is-bouncing");
+          void inner.offsetWidth;
+          inner.classList.add("is-bouncing");
+        }
+
+        // 10 lightweight CSS sparkle particles
+        spawnCssSparkles(cx, cy, type);
+
+        // Matching Web Audio API sound
         if (type === "pomegranate") {
-          playPomegranateSound();
+          playBrightChime(0);
         } else if (type === "watermelon") {
-          playWatermelonSound();
-        } else if (type === "candle") {
-          playCandleSwoosh();
-          const flame = btn.querySelector(".candle-flame-group");
-          if (flame) {
-            flame.classList.remove("candle-flare");
-            void flame.offsetWidth;
-            flame.classList.add("candle-flare");
-          }
+          playBrightChime(0.12);
         } else if (type === "narcissus") {
-          playNarcissusChime();
+          playBrightChime(0.25);
           showToast("اللهم عجل لولیک الفرج");
+        } else if (type === "candle") {
+          playCandleShimmer();
         }
       });
     });
 
-    // Window Load Initialization
+    // Resize & Onload Initialization
     window.addEventListener("resize", () => {
-      resizeBgCanvas();
-      initSceneParticles();
+      resizeCanvas();
+      initParticles();
     });
 
     window.onload = function () {
-      resizeBgCanvas();
-      initSceneParticles();
-      requestAnimationFrame(animateBg);
+      resizeCanvas();
+      initParticles();
+      canvasRafId = requestAnimationFrame(renderCanvasFrame);
       renderHadith(pickNextHadithIndex(activeCategory), false);
     };
   </script>
